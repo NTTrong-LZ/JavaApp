@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="settings-container" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.SettingController">
+   <children>
+      <!-- Header Section -->
+      <HBox alignment="CENTER_LEFT" prefHeight="80.0" spacing="15.0" styleClass="settings-header">
+         <children>
+            <FontAwesomeIcon glyphName="COG" size="2.2em" styleClass="settings-main-icon" />
+            <VBox alignment="CENTER_LEFT" spacing="2.0">
+               <children>
+                  <Label styleClass="settings-main-title" text="Cài Đặt Ứng Dụng" />
+                  <Label styleClass="settings-main-subtitle" text="Tùy chỉnh giao diện và thông tin ứng dụng" />
+               </children>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="closeBtn" onAction="#handleClose" styleClass="settings-close-btn">
+               <graphic>
+                  <FontAwesomeIcon fill="#ef4444" glyphName="CLOSE" size="1.3em" />
+               </graphic>
+            </Button>
+         </children>
+      </HBox>
+      <!-- Content Container -->
+      <VBox spacing="20.0" styleClass="settings-content">
+         <children>
+            <!-- Theme Settings Section -->
+            <VBox spacing="12.0" styleClass="settings-section">
+               <children>
+                  <HBox alignment="CENTER_LEFT" prefHeight="30.0" spacing="10.0">
+                     <children>
+                        <FontAwesomeIcon glyphName="PAINT_BRUSH" size="1.8em" styleClass="section-header-icon" />
+                        <Label styleClass="settings-section-title" text="Giao Diện" />
+                     </children>
+                  </HBox>
+                  <!-- Theme Toggle Item -->
+                  <HBox alignment="CENTER_LEFT" prefHeight="70.0" spacing="15.0" styleClass="settings-item">
+                     <children>
+                        <StackPane prefHeight="44.0" prefWidth="44.0" styleClass="settings-item-icon-container">
+                           <children>
+                              <FontAwesomeIcon glyphName="ADJUST" size="1.6em" styleClass="settings-item-icon" StackPane.alignment="CENTER" />
+                           </children>
+                        </StackPane>
+                        <VBox alignment="CENTER_LEFT" spacing="3.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="settings-item-title" text="Chế độ hiển thị" />
+                              <Label styleClass="settings-item-desc" text="Chuyển đổi giữa chế độ sáng và tối để phù hợp với sở thích của bạn" wrapText="true" />
+                           </children>
+                        </VBox>
+                        <Button fx:id="themeToggleBtn" maxWidth="70.0" minWidth="70.0" prefHeight="40.0" styleClass="theme-toggle-btn" text="">
+                           <graphic>
+                              <FontAwesomeIcon fx:id="themeToggleIcon" glyphName="MOON_ALT" size="1.4em" styleClass="theme-toggle-icon" />
+                           </graphic>
+                        </Button>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <Separator styleClass="settings-separator" />
+            <!-- Account Management Section -->
+            <VBox spacing="8.0" styleClass="settings-section">
+               <children>
+                  <HBox alignment="CENTER_LEFT" prefHeight="30.0" spacing="10.0">
+                     <children>
+                        <FontAwesomeIcon glyphName="USER" size="1.8em" styleClass="section-header-icon" />
+                        <Label styleClass="settings-section-title" text="Quản Lý Tài Khoản" />
+                     </children>
+                  </HBox>
+                  <!-- Account Name Item -->
+                  <HBox alignment="CENTER_LEFT" prefHeight="60.0" spacing="15.0" styleClass="settings-item">
+                     <children>
+                        <StackPane prefHeight="44.0" prefWidth="44.0" styleClass="settings-item-icon-container">
+                           <children>
+                              <FontAwesomeIcon glyphName="ID_CARD" size="1.6em" styleClass="settings-item-icon" StackPane.alignment="CENTER" />
+                           </children>
+                        </StackPane>
+                        <VBox alignment="CENTER_LEFT" spacing="3.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="settings-item-title" text="Tên tài khoản" />
+                              <Label fx:id="accountDisplayNameLabel" styleClass="settings-item-value" text="User" />
+                           </children>
+                        </VBox>
+                        <!-- THAY ĐỔI: Tăng chiều rộng của nút để hiển thị đủ chữ -->
+                        <Button fx:id="editNameBtn" minWidth="20.0" prefWidth="200.0" maxWidth="200.0" prefHeight="35.0" styleClass="settings-action-btn" text="Chỉnh sửa">
+                           <graphic>
+                              <FontAwesomeIcon glyphName="EDIT" size="1.2em" styleClass="action-btn-icon" />
+                           </graphic>
+                        </Button>
+                     </children>
+                  </HBox>
+                  <!-- Account Created Date Item -->
+                  <HBox alignment="CENTER_LEFT" prefHeight="60.0" spacing="15.0" styleClass="settings-item">
+                     <children>
+                        <StackPane prefHeight="44.0" prefWidth="44.0" styleClass="settings-item-icon-container">
+                           <children>
+                              <FontAwesomeIcon glyphName="CALENDAR" size="1.6em" styleClass="settings-item-icon" StackPane.alignment="CENTER" />
+                           </children>
+                        </StackPane>
+                        <VBox alignment="CENTER_LEFT" spacing="3.0">
+                           <children>
+                              <Label styleClass="settings-item-title" text="Ngày tạo tài khoản" />
+                              <Label fx:id="accountCreatedLabel" styleClass="settings-item-value" text="01/01/2024" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <Separator styleClass="settings-separator" />
+            <!-- App Info Section -->
+            <VBox spacing="12.0" styleClass="settings-section">
+               <children>
+                  <HBox alignment="CENTER_LEFT" prefHeight="30.0" spacing="10.0">
+                     <children>
+                        <FontAwesomeIcon glyphName="INFO_CIRCLE" size="1.8em" styleClass="section-header-icon" />
+                        <Label styleClass="settings-section-title" text="Thông Tin Ứng Dụng" />
+                     </children>
+                  </HBox>
+                  <!-- App Info Item -->
+                  <HBox alignment="CENTER_LEFT" prefHeight="80.0" spacing="15.0" styleClass="settings-item">
+                     <children>
+                        <StackPane prefHeight="44.0" prefWidth="44.0" styleClass="settings-item-icon-container">
+                           <children>
+                              <FontAwesomeIcon glyphName="MOBILE" size="1.6em" styleClass="settings-item-icon" StackPane.alignment="CENTER" />
+                           </children>
+                        </StackPane>
+                        <VBox alignment="TOP_LEFT" spacing="3.0">
+                           <children>
+                              <Label styleClass="settings-item-title" text="Ứng dụng quản lý chi tiêu cá nhân" />
+                              <Label styleClass="settings-item-desc" text="Phiên bản 1.0.0 • Phát triển bởi Nhóm DO_AN_CO_SO" wrapText="true" />
+                              <Label styleClass="settings-item-extra" text="Giúp bạn quản lý tài chính một cách hiệu quả và thông minh" wrapText="true" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <!-- Additional Info -->
+                  <HBox alignment="CENTER_LEFT" prefHeight="60.0" spacing="15.0" styleClass="settings-item">
+                     <children>
+                        <StackPane prefHeight="44.0" prefWidth="44.0" styleClass="settings-item-icon-container">
+                           <children>
+                              <FontAwesomeIcon glyphName="HEART" size="1.6em" styleClass="settings-item-icon support-icon" StackPane.alignment="CENTER" />
+                           </children>
+                        </StackPane>
+                        <VBox alignment="TOP_LEFT" spacing="3.0">
+                           <children>
+                              <Label styleClass="settings-item-title" text="Hỗ trợ và phản hồi" />
+                              <Label styleClass="settings-item-desc" text="Cảm ơn bạn đã sử dụng ứng dụng của chúng tôi" wrapText="true" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</VBox>

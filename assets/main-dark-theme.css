@@ -1,0 +1,517 @@
+/* ===============================================
+   MAIN DASHBOARD DARK THEME - MODERN DESIGN
+   =============================================== */
+
+/* Dark Theme Root Variables */
+:root {
+    /* Primary Colors - Dark Theme */
+    -primary-blue: #60a5fa;
+    -primary-blue-dark: #3b82f6;
+    -primary-blue-light: #93c5fd;
+    
+    /* Secondary Colors - Dark Theme */
+    -secondary-slate: #94a3b8;
+    -secondary-emerald: #34d399;
+    -secondary-violet: #a78bfa;
+    
+    /* Dark Neutral Colors */
+    -neutral-50: #0f172a;
+    -neutral-100: #1e293b;
+    -neutral-200: #334155;
+    -neutral-300: #475569;
+    -neutral-400: #64748b;
+    -neutral-500: #94a3b8;
+    -neutral-600: #cbd5e1;
+    -neutral-700: #e2e8f0;
+    -neutral-800: #f1f5f9;
+    -neutral-900: #f8fafc;
+    
+    /* Semantic Colors - Dark Theme */
+    -success: #34d399;
+    -warning: #fbbf24;
+    -error: #f87171;
+    -info: #60a5fa;
+}
+
+/* Global Styles */
+* {
+    -fx-font-family: 'Segoe UI', 'San Francisco', system-ui, sans-serif;
+    -fx-smooth: true;
+}
+
+/* Main Dashboard Container */
+.main-dashboard {
+    -fx-background-color: linear-gradient(to bottom right, #1e293b, #0f172a);
+}
+
+/* Top Navigation Bar */
+.top-bar {
+    -fx-background-color: linear-gradient(to right, #0f172a, #1e293b);
+    -fx-effect: dropshadow(gaussian, #00000060, 20, 0.4, 0, 3);
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1 0;
+}
+
+.main-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f8fafc;
+    -fx-effect: dropshadow(gaussian, #0000006d, 6, 0.6, 0, 2);
+}
+
+.user-info-label {
+    -fx-font-size: 18px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #93c5fd;
+}
+
+.money-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #34d399;
+    -fx-effect: dropshadow(gaussian, rgba(52, 211, 153, 0.31), 6, 0.5, 0, 1);
+}
+
+/* Control Buttons */
+.main-control-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: #93c5fd;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-background-radius: 8;
+    -fx-padding: 10 16;
+}
+
+.main-control-btn:hover {
+    -fx-background-color: #60a5fa30;
+    -fx-text-fill: #dbeafe;
+    -fx-effect: dropshadow(gaussian, rgba(96, 165, 250, 0.38), 10, 0.5, 0, 2);
+}
+
+.main-close-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #f87171;
+    -fx-background-radius: 6;
+    -fx-padding: 6;
+}
+
+.main-close-btn:hover {
+    -fx-background-color: #f8717130;
+    -fx-text-fill: #fca5a5;
+}
+
+/* Theme Toggle Button - New Dark Theme Specific */
+.theme-toggle-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: #fbbf24;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-background-radius: 8;
+    -fx-padding: 10 16;
+}
+
+.theme-toggle-btn:hover {
+    -fx-background-color: #fbbf2430;
+    -fx-text-fill: #fde047;
+    -fx-effect: dropshadow(gaussian, rgba(251, 191, 36, 0.38), 10, 0.5, 0, 2);
+}
+
+/* Left Sidebar */
+.left-bar {
+    -fx-background-color: linear-gradient(to bottom, #0f172a, #020617);
+    -fx-effect: dropshadow(gaussian, #00000060, 25, 0.5, 3, 0);
+    -fx-border-color: #334155;
+    -fx-border-width: 0 1 0 0;
+}
+
+.sidebar-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 12 16;
+    -fx-alignment: center-left;
+    -fx-border-color: transparent;
+    -fx-border-width: 2;
+}
+
+.sidebar-btn:hover {
+    -fx-background-color: #60a5fa30;
+    -fx-text-fill: #dbeafe;
+    -fx-border-color: #60a5fa50;
+    -fx-effect: dropshadow(gaussian, rgba(96, 165, 250, 0.25), 10, 0.4, 0, 2);
+}
+
+.sidebar-btn:pressed, .sidebar-btn.active {
+    -fx-background-color: #60a5fa;
+    -fx-text-fill: #0f172a;
+    -fx-border-color: #3b82f6;
+    -fx-effect: dropshadow(gaussian, rgba(96, 165, 250, 0.5), 15, 0.5, 0, 4);
+}
+
+/* Main Content Area */
+.content-area {
+    -fx-background-color: #0f172a;
+    -fx-background-radius: 20 0 0 0;
+    -fx-effect: dropshadow(gaussian, #00000040, 20, 0.4, -5, 0);
+}
+
+/* Dashboard Cards */
+.dashboard-card {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 16;
+    -fx-border-color: #334155;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, #00000030, 25, 0.4, 0, 8);
+    -fx-padding: 20;
+}
+
+.dashboard-card:hover {
+    -fx-effect: dropshadow(gaussian, #00000040, 30, 0.5, 0, 10);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.stat-card {
+    -fx-background-color: linear-gradient(to bottom right, #60a5fa, #8b5cf6);
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(96, 165, 250, 0.38), 25, 0.5, 0, 8);
+    -fx-padding: 20;
+}
+
+.stat-card-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f8fafc;
+    -fx-effect: dropshadow(gaussian, #0000006d, 8, 0.6, 0, 2);
+}
+
+.stat-card-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #cbd5e1;
+}
+
+/* Chart and Progress Indicators */
+.progress-circle {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 12;
+    -fx-border-color: #334155;
+    -fx-border-radius: 12;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, #00000030, 20, 0.4, 0, 5);
+    -fx-padding: 16;
+}
+
+.progress-percentage {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #60a5fa;
+}
+
+.progress-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #94a3b8;
+}
+
+/* Form Sections */
+.form-section {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 16;
+    -fx-border-color: #334155;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, #00000030, 25, 0.4, 0, 8);
+    -fx-padding: 24;
+}
+
+.section-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f8fafc;
+    -fx-effect: dropshadow(gaussian, #0000003a, 5, 0.4, 0, 1);
+}
+
+.section-subtitle {
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+    -fx-text-fill: #94a3b8;
+}
+
+/* Input Fields */
+.modern-textfield {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #334155;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-border-width: 1.5;
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+    -fx-padding: 12 16;
+    -fx-text-fill: #f8fafc;
+    -fx-prompt-text-fill: #64748b;
+    -fx-effect: dropshadow(gaussian, #0000002d, 8, 0.4, 0, 2);
+}
+
+.modern-textfield:focused {
+    -fx-border-color: #60a5fa;
+    -fx-background-color: #1e293b;
+    -fx-effect: dropshadow(gaussian, #60a5fa50, 12, 0.5, 0, 3);
+}
+
+.input-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #cbd5e1;
+}
+
+/* Buttons */
+.primary-btn {
+    -fx-background-color: linear-gradient(to bottom right, #60a5fa, #3b82f6);
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: bold;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, #60a5fa6d, 15, 0.5, 0, 4);
+    -fx-padding: 12 24;
+    -fx-font-size: 14px;
+}
+
+.primary-btn:hover {
+    -fx-background-color: linear-gradient(to bottom right, #3b82f6, #2563eb);
+    -fx-effect: dropshadow(gaussian, #60a5fa80, 20, 0.6, 0, 6);
+    -fx-scale-y: 1.03;
+    -fx-scale-x: 1.03;
+}
+
+.success-btn {
+    -fx-background-color: linear-gradient(to bottom right, #34d399, #10b981);
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: bold;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, #34d3996d, 15, 0.5, 0, 4);
+}
+
+.warning-btn {
+    -fx-background-color: linear-gradient(to bottom right, #fbbf24, #f59e0b);
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: bold;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, #fbbf246d, 15, 0.5, 0, 4);
+}
+
+.danger-btn {
+    -fx-background-color: linear-gradient(to bottom right, #f87171, #ef4444);
+    -fx-text-fill: #f8fafc;
+    -fx-font-weight: bold;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, #f871716d, 15, 0.5, 0, 4);
+}
+
+/* Tables */
+.modern-table {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, #00000030, 20, 0.4, 0, 5);
+}
+
+.modern-table .column-header {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: #cbd5e1;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-border-color: #334155;
+    -fx-padding: 12;
+}
+
+.modern-table .table-row-cell {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 14px;
+    -fx-padding: 8;
+}
+
+.modern-table .table-row-cell:selected {
+    -fx-background-color: #60a5fa30;
+    -fx-text-fill: #dbeafe;
+}
+
+.modern-table .table-row-cell:hover {
+    -fx-background-color: #334155;
+}
+
+/* Alert and Warning Messages */
+.alert-card {
+    -fx-background-color: linear-gradient(to bottom right, #451a03, #7c2d12);
+    -fx-border-color: #fbbf24;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-border-width: 2;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(251, 191, 36, 0.31), 12, 0.4, 0, 3);
+}
+
+.alert-text {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #fbbf24;
+}
+
+/* Add Category Button */
+.add-category-btn {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #475569;
+    -fx-border-width: 2;
+    -fx-border-style: dashed;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+    -fx-padding: 20;
+}
+
+.add-category-btn:hover {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #60a5fa;
+    -fx-effect: dropshadow(gaussian, #60a5fa40, 10, 0.4, 0, 2);
+}
+
+.add-icon {
+    -fx-fill: #94a3b8;
+    -fx-font-size: 24px;
+}
+
+.add-category-btn:hover .add-icon {
+    -fx-fill: #60a5fa;
+}
+
+/* Scrollbar Styling */
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .track {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 8;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #475569;
+    -fx-background-radius: 8;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #64748b;
+}
+
+/* Separator Modern Style */
+.modern-separator {
+    -fx-background-color: #334155;
+    -fx-pref-height: 1;
+}
+
+/* ComboBox Modern Style */
+.modern-combobox {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #334155;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-border-width: 1.5;
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+    -fx-padding: 10 12;
+    -fx-text-fill: #f8fafc;
+    -fx-effect: dropshadow(gaussian, #0000002d, 8, 0.4, 0, 2);
+}
+
+.modern-combobox:hover {
+    -fx-border-color: #475569;
+}
+
+.modern-combobox:focused {
+    -fx-border-color: #60a5fa;
+    -fx-background-color: #1e293b;
+    -fx-effect: dropshadow(gaussian, #60a5fa50, 12, 0.5, 0, 3);
+}
+
+/* TextArea Modern Style */
+.modern-textarea {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #334155;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-border-width: 1.5;
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+    -fx-padding: 12;
+    -fx-text-fill: #f8fafc;
+    -fx-prompt-text-fill: #64748b;
+    -fx-effect: dropshadow(gaussian, #0000002d, 8, 0.4, 0, 2);
+}
+
+.modern-textarea:focused {
+    -fx-border-color: #60a5fa;
+    -fx-background-color: #1e293b;
+    -fx-effect: dropshadow(gaussian, #60a5fa50, 12, 0.5, 0, 3);
+}
+
+/* Animation Support */
+.fade-in {
+    -fx-opacity: 0.0;
+}
+
+.slide-in {
+    -fx-translate-x: -100;
+}
+
+/* Theme Transition Classes */
+.theme-transition {
+    -fx-transition: -fx-background-color 0.5s ease-in-out,
+                   -fx-text-fill 0.5s ease-in-out,
+                   -fx-border-color 0.5s ease-in-out;
+}
+
+/* Utility Classes */
+.text-center {
+    -fx-text-alignment: center;
+}
+
+.font-bold {
+    -fx-font-weight: bold;
+}
+
+.text-sm {
+    -fx-font-size: 12px;
+}
+
+.text-lg {
+    -fx-font-size: 16px;
+}
+
+.text-xl {
+    -fx-font-size: 18px;
+}
+
+.text-2xl {
+    -fx-font-size: 22px;
+}
+
+.text-3xl {
+    -fx-font-size: 28px;
+} 

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<AnchorPane fx:id="chatbotModalContainer" maxHeight="825.0" maxWidth="563.0" prefHeight="841.0" prefWidth="495.0" styleClass="chatbot-modal-container" stylesheets="@../assets/chatbot-styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ChatbotModalController">
+   <children>
+      <!-- Modal Header -->
+      <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="chatbot-header" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <Circle fill="#4A90E2" radius="20.0" styleClass="chatbot-avatar" />
+            <VBox spacing="2.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="chatbot-title" text="Trợ Lý AI - Chatbot" />
+                  <Label styleClass="chatbot-status" text="Đang trực tuyến • Gemini AI" />
+               </children>
+            </VBox>
+            <Button fx:id="closeChatbotBtn" styleClass="chatbot-close-btn">
+               <graphic>
+                  <FontAwesomeIcon glyphName="TIMES" size="1.2em" styleClass="close-icon" />
+               </graphic>
+            </Button>
+         </children>
+         <padding>
+            <Insets bottom="14.0" left="22.0" right="18.0" top="14.0" />
+         </padding>
+      </HBox>
+      <!-- Chat Messages Area -->
+      <ScrollPane fx:id="chatScrollPane" fitToWidth="true" hbarPolicy="NEVER" styleClass="chat-scroll-pane" vbarPolicy="AS_NEEDED" AnchorPane.bottomAnchor="80.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="90.0">
+         <content>
+            <VBox fx:id="chatMessagesContainer" spacing="16.0" styleClass="chat-messages-container">
+               <padding>
+                  <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+               </padding>
+            </VBox>
+         </content>
+      </ScrollPane>
+      <!-- Input Area -->
+      <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="chat-input-area" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+         <children>
+            <TextField fx:id="chatInputField" promptText="Nhập tin nhắn hoặc câu hỏi..." styleClass="chat-input-field" HBox.hgrow="ALWAYS" />
+            <Button fx:id="sendMessageBtn" styleClass="send-message-btn">
+               <graphic>
+                  <FontAwesomeIcon glyphName="PAPER_PLANE" size="1.4em" styleClass="send-icon" />
+               </graphic>
+            </Button>
+         </children>
+         <padding>
+            <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+         </padding>
+      </HBox>
+   </children>
+</AnchorPane>

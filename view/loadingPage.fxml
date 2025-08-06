@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane fx:id="loadingPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="300.0" prefWidth="600.0" styleClass="loading-container" stylesheets="@../assets/loading-styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.loadingController">
+   <children>
+      <VBox spacing="40.0" AnchorPane.bottomAnchor="60.0" AnchorPane.leftAnchor="60.0" AnchorPane.rightAnchor="60.0" AnchorPane.topAnchor="60.0">
+         <children>
+            <!-- Header with LOADING text and percentage -->
+            <HBox>
+               <children>
+                  <Label fx:id="loadingText" styleClass="loading-text" text="LOADING..." />
+                  <Label fx:id="progressPercent" styleClass="progress-percent" text="80%" HBox.hgrow="ALWAYS" />
+               </children>
+            </HBox>
+            
+            <!-- Progress Bar -->
+            <ProgressBar fx:id="progressBar" prefHeight="30.0" prefWidth="480.0" styleClass="progress-bar" progress="0.8" />
+         </children>
+      </VBox>
+   </children>
+</AnchorPane> 

@@ -1,0 +1,1908 @@
+/* ===============================================
+   MAIN DASHBOARD DARK THEME - MODERN DESIGN (FIXED)
+   =============================================== */
+
+/* Global Styles */
+* {
+    -fx-font-family: 'Segoe UI', 'San Francisco', system-ui, sans-serif;
+    -fx-smooth: true;
+}
+
+/* Main Dashboard Container */
+.main-dashboard {
+    -fx-background-color: linear-gradient(to bottom right, #1e293b, #0f172a);
+}
+
+/* Top Navigation Bar */
+.top-bar {
+    -fx-background-color: linear-gradient(to right, #0f172a, #1e293b);
+    -fx-effect: dropshadow(gaussian, #334155, 20, 0.4, 0, 3);
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1 0;
+}
+
+.main-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 2, 0.8, 0, 1);
+}
+
+/* Top Bar Labels - Better Contrast */
+.user-info-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 2, 0.8, 0, 1);
+}
+
+.money-label {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 2, 0.8, 0, 1);
+}
+
+/* Specific styling for spent money (red theme) */
+#totalSpentLabel {
+    -fx-text-fill: #ff6b6b;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.9), 3, 0.9, 0, 1);
+}
+
+/* Specific styling for remaining money (green theme) */
+#remainingLabel {
+    -fx-text-fill: #51cf66;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.9), 3, 0.9, 0, 1);
+}
+
+/* Control Buttons */
+.main-control-btn {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-border-color: rgba(255, 255, 255, 0.15);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-background-radius: 8;
+    -fx-padding: 10 16;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 2, 0.5, 0, 1);
+}
+
+.main-control-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+    -fx-border-color: rgba(255, 255, 255, 0.3);
+    -fx-text-fill: #ffffff;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.main-close-btn {
+    -fx-background-color: rgba(239, 68, 68, 0.15);
+    -fx-border-color: rgba(239, 68, 68, 0.3);
+    -fx-border-width: 1;
+    -fx-text-fill: #f87171;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 10 16;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 2, 0.5, 0, 1);
+}
+
+.main-close-btn:hover {
+    -fx-background-color: rgba(239, 68, 68, 0.25);
+    -fx-border-color: rgba(239, 68, 68, 0.5);
+    -fx-text-fill: #ffffff;
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
+
+/* Theme Toggle Button - Dark Theme Specific */
+.theme-toggle-btn {
+    -fx-background-color: rgba(251, 191, 36, 0.1);
+    -fx-border-color: rgba(251, 191, 36, 0.2);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-text-fill: #fbbf24;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-background-radius: 8;
+    -fx-padding: 10 16;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 2, 0.5, 0, 1);
+}
+
+.theme-toggle-btn:hover {
+    -fx-background-color: rgba(251, 191, 36, 0.2);
+    -fx-border-color: rgba(251, 191, 36, 0.4);
+    -fx-text-fill: #fde047;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.theme-toggle-icon {
+    -fx-fill: #fbbf24;
+}
+
+/* Left Sidebar */
+.left-bar {
+    -fx-background-color: linear-gradient(to bottom, #0f172a, #020617);
+    -fx-border-color: #334155;
+    -fx-border-width: 0 1 0 0;
+}
+
+.sidebar-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 12 16;
+    -fx-alignment: center-left;
+    -fx-border-color: transparent;
+    -fx-border-width: 2;
+}
+
+.sidebar-btn:hover {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #dbeafe;
+    -fx-border-color: #475569;
+}
+
+.sidebar-btn:pressed, .sidebar-btn.active {
+    -fx-background-color: #60a5fa;
+    -fx-text-fill: #0f172a;
+    -fx-border-color: #3b82f6;
+}
+
+/* Main Content Area */
+.content-area {
+    -fx-background-color: #0f172a;
+    -fx-background-radius: 20 0 0 0;
+}
+
+/* Content Containers */
+.content-area VBox {
+    -fx-background-color: transparent;
+}
+
+.content-area HBox {
+    -fx-background-color: transparent;
+}
+
+.content-area AnchorPane {
+    -fx-background-color: transparent;
+}
+
+VBox {
+    -fx-background-color: transparent;
+}
+
+HBox {
+    -fx-background-color: transparent;
+}
+
+AnchorPane {
+    -fx-background-color: transparent;
+}
+
+/* Dashboard Cards */
+.dashboard-card {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 16;
+    -fx-border-color: #334155;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-padding: 20;
+}
+
+.dashboard-card:hover {
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.stat-card {
+    -fx-background-color: linear-gradient(to bottom right, #60a5fa, #8b5cf6);
+    -fx-background-radius: 16;
+    -fx-padding: 20;
+}
+
+.stat-card-value {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f8fafc;
+}
+
+.stat-card-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #cbd5e1;
+}
+
+/* Chart and Progress Indicators */
+.progress-circle {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 12;
+    -fx-border-color: #334155;
+    -fx-border-radius: 12;
+    -fx-border-width: 2;
+    -fx-padding: 16;
+}
+
+.progress-percentage {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #60a5fa;
+}
+
+.progress-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #94a3b8;
+}
+
+/* Form Sections */
+.form-section {
+    -fx-background-color: #1e293b !important;
+    -fx-background-radius: 16;
+    -fx-border-color: #334155;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-padding: 24;
+}
+
+.section-title {
+    -fx-font-size: 20px !important;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f8fafc !important;
+}
+
+.section-subtitle {
+    -fx-font-size: 14px !important;
+    -fx-font-weight: normal;
+    -fx-text-fill: #94a3b8 !important;
+}
+
+.user-info-label {
+    -fx-text-fill: #f8fafc !important;
+    -fx-font-size: 14px;
+}
+
+.progress-label {
+    -fx-text-fill: #94a3b8 !important;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+}
+
+/* Input Fields */
+.modern-textfield {
+    -fx-background-color: #0f172a !important;
+    -fx-border-color: #334155;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-border-width: 1.5;
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+    -fx-padding: 12 16;
+    -fx-text-fill: #f8fafc !important;
+    -fx-prompt-text-fill: #64748b;
+}
+
+.modern-textfield:focused {
+    -fx-border-color: #60a5fa;
+    -fx-background-color: #1e293b !important;
+}
+
+.input-label {
+    -fx-font-size: 14px !important;
+    -fx-font-weight: 600;
+    -fx-text-fill: #cbd5e1 !important;
+}
+
+/* Modern Buttons - Dark Theme */
+.primary-btn {
+    -fx-background-color: linear-gradient(to bottom right, #60a5fa, #3b82f6);
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: bold;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(96, 165, 250, 0.4), 15, 0.4, 0, 5);
+    -fx-padding: 14 28;
+    -fx-font-size: 14px;
+}
+
+.primary-btn:hover {
+    -fx-background-color: linear-gradient(to bottom right, #3b82f6, #2563eb);
+    -fx-effect: dropshadow(gaussian, rgba(96, 165, 250, 0.5), 20, 0.5, 0, 8);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-translate-y: -2;
+}
+
+.primary-btn:pressed {
+    -fx-background-color: linear-gradient(to bottom right, #2563eb, #1d4ed8);
+    -fx-effect: dropshadow(gaussian, rgba(96, 165, 250, 0.3), 8, 0.3, 0, 2);
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+    -fx-translate-y: 0;
+}
+
+.primary-btn:focused {
+    -fx-border-color: #93c5fd;
+    -fx-border-width: 3;
+    -fx-effect: dropshadow(gaussian, rgba(96, 165, 250, 0.6), 15, 0.4, 0, 5),
+                innershadow(gaussian, rgba(147, 197, 253, 0.4), 5, 0.8, 0, 0);
+}
+
+.success-btn {
+    -fx-background-color: linear-gradient(to bottom right, #34d399, #10b981);
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: bold;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(52, 211, 153, 0.4), 15, 0.4, 0, 5);
+    -fx-padding: 14 28;
+    -fx-font-size: 14px;
+}
+
+.success-btn:hover {
+    -fx-background-color: linear-gradient(to bottom right, #10b981, #059669);
+    -fx-effect: dropshadow(gaussian, rgba(52, 211, 153, 0.5), 20, 0.5, 0, 8);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-translate-y: -2;
+}
+
+.success-btn:pressed {
+    -fx-background-color: linear-gradient(to bottom right, #059669, #047857);
+    -fx-effect: dropshadow(gaussian, rgba(52, 211, 153, 0.3), 8, 0.3, 0, 2);
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+    -fx-translate-y: 0;
+}
+
+.success-btn:focused {
+    -fx-border-color: #86efac;
+    -fx-border-width: 3;
+    -fx-effect: dropshadow(gaussian, rgba(52, 211, 153, 0.6), 15, 0.4, 0, 5),
+                innershadow(gaussian, rgba(134, 239, 172, 0.4), 5, 0.8, 0, 0);
+}
+
+.warning-btn {
+    -fx-background-color: linear-gradient(to bottom right, #fbbf24, #f59e0b);
+    -fx-text-fill: #0f172a;
+    -fx-font-weight: bold;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(251, 191, 36, 0.4), 15, 0.4, 0, 5);
+    -fx-padding: 14 28;
+    -fx-font-size: 14px;
+}
+
+.warning-btn:hover {
+    -fx-background-color: linear-gradient(to bottom right, #f59e0b, #d97706);
+    -fx-effect: dropshadow(gaussian, rgba(251, 191, 36, 0.5), 20, 0.5, 0, 8);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-translate-y: -2;
+}
+
+.warning-btn:pressed {
+    -fx-background-color: linear-gradient(to bottom right, #d97706, #b45309);
+    -fx-effect: dropshadow(gaussian, rgba(251, 191, 36, 0.3), 8, 0.3, 0, 2);
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+    -fx-translate-y: 0;
+}
+
+.warning-btn:focused {
+    -fx-border-color: #fcd34d;
+    -fx-border-width: 3;
+    -fx-effect: dropshadow(gaussian, rgba(251, 191, 36, 0.6), 15, 0.4, 0, 5),
+                innershadow(gaussian, rgba(252, 211, 77, 0.4), 5, 0.8, 0, 0);
+}
+
+.danger-btn {
+    -fx-background-color: linear-gradient(to bottom right, #f87171, #ef4444);
+    -fx-text-fill: #f8fafc;
+    -fx-font-weight: bold;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(248, 113, 113, 0.4), 15, 0.4, 0, 5);
+    -fx-padding: 14 28;
+    -fx-font-size: 14px;
+}
+
+.danger-btn:hover {
+    -fx-background-color: linear-gradient(to bottom right, #ef4444, #dc2626);
+    -fx-effect: dropshadow(gaussian, rgba(248, 113, 113, 0.5), 20, 0.5, 0, 8);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-translate-y: -2;
+}
+
+.danger-btn:pressed {
+    -fx-background-color: linear-gradient(to bottom right, #dc2626, #b91c1c);
+    -fx-effect: dropshadow(gaussian, rgba(248, 113, 113, 0.3), 8, 0.3, 0, 2);
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+    -fx-translate-y: 0;
+}
+
+.danger-btn:focused {
+    -fx-border-color: #fca5a5;
+    -fx-border-width: 3;
+    -fx-effect: dropshadow(gaussian, rgba(248, 113, 113, 0.6), 15, 0.4, 0, 5),
+                innershadow(gaussian, rgba(252, 165, 165, 0.4), 5, 0.8, 0, 0);
+}
+
+/* Tables */
+.modern-table {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-border-radius: 12 12 0 0;
+    -fx-background-radius: 12 12 0 0;
+    -fx-border-width: 1;
+}
+
+.modern-table .column-header {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: #cbd5e1;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-border-color: #334155;
+    -fx-padding: 12;
+}
+
+.modern-table .table-row-cell {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 14px;
+    -fx-padding: 8;
+}
+
+.modern-table .table-row-cell:selected {
+    -fx-background-color: #1e40af;
+    -fx-text-fill: #dbeafe;
+}
+
+.modern-table .table-row-cell:hover {
+    -fx-background-color: #334155;
+}
+
+/* Alert and Warning Messages */
+/* Modern Alert Styles */
+.modern-alert {
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-border-width: 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 25, 0.7, 0, 6);
+    -fx-cursor: hand;
+    -fx-min-height: 60;
+    -fx-pref-height: 60;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.modern-alert-info {
+    -fx-background-color: #4A90E2;
+}
+
+.modern-alert-success {
+    -fx-background-color: #50C878;
+}
+
+.modern-alert-warning {
+    -fx-background-color: #FFB347;
+}
+
+.modern-alert-error {
+    -fx-background-color: #FF6B6B;
+}
+
+.modern-alert .glyph-icon {
+    -fx-fill: white;
+    -fx-font-size: 18px;
+}
+
+.modern-alert-title {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.modern-alert-message {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: normal;
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-opacity: 0.95;
+}
+
+.modern-alert-close-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+    -fx-padding: 6;
+    -fx-min-width: 24;
+    -fx-min-height: 24;
+}
+
+.modern-alert-close-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.2);
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
+
+.modern-alert-close-btn .glyph-icon {
+    -fx-fill: white;
+    -fx-font-size: 14px;
+}
+
+/* Statistics Page Styles - Dark Theme */
+.page-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f1f5f9;
+}
+
+.page-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #94a3b8;
+}
+
+/* Metric Cards - Dark Theme */
+.metric-card {
+    -fx-background-color: #1e293b;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 15, 0.4, 0, 5);
+    -fx-min-height: 140;
+    -fx-alignment: center;
+}
+
+.metric-primary {
+    -fx-border-color: #60a5fa;
+    -fx-border-width: 2 0 0 0;
+}
+
+.metric-danger {
+    -fx-border-color: #f87171;
+    -fx-border-width: 2 0 0 0;
+}
+
+.metric-success {
+    -fx-border-color: #4ade80;
+    -fx-border-width: 2 0 0 0;
+}
+
+.metric-warning {
+    -fx-border-color: #fbbf24;
+    -fx-border-width: 2 0 0 0;
+}
+
+.metric-icon {
+    -fx-fill: #94a3b8;
+}
+
+.metric-value {
+    -fx-font-size: 16px !important;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f1f5f9 !important;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+.metric-label {
+    -fx-font-size: 14px !important;
+    -fx-font-weight: 600;
+    -fx-text-fill: #94a3b8 !important;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+.metric-change {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.metric-change.positive {
+    -fx-text-fill: #4ade80;
+}
+
+.metric-change.negative {
+    -fx-text-fill: #f87171;
+}
+
+.metric-change.neutral {
+    -fx-text-fill: #94a3b8;
+}
+
+/* Chart Containers - Dark Theme */
+.chart-container {
+    -fx-background-color: #1e293b;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 15, 0.4, 0, 5);
+}
+
+.chart-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f1f5f9;
+}
+
+.chart-icon {
+    -fx-fill: #60a5fa;
+}
+
+/* Category Items - Dark Theme */
+.category-item {
+    -fx-padding: 8 0;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1 0;
+}
+
+.category-indicator {
+    -fx-background-radius: 4;
+    -fx-min-height: 20;
+    -fx-pref-height: 20;
+}
+
+.category-food { -fx-background-color: #f87171; }
+.category-transport { -fx-background-color: #60a5fa; }
+.category-entertainment { -fx-background-color: #a78bfa; }
+.category-shopping { -fx-background-color: #fbbf24; }
+.category-other { -fx-background-color: #94a3b8; }
+
+.category-name {
+    -fx-font-size: 14px;
+    -fx-text-fill: #f1f5f9;
+}
+
+.category-percentage {
+    -fx-font-size: 14px !important;
+    -fx-font-weight: 600;
+    -fx-text-fill: #94a3b8 !important;
+    -fx-text-alignment: right;
+    -fx-alignment: center-right;
+    -fx-min-width: 50px;
+}
+
+.category-amount {
+    -fx-font-size: 16px !important;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f1f5f9 !important;
+    -fx-text-alignment: right;
+    -fx-alignment: center-right;
+    -fx-min-width: 120px;
+}
+
+/* Trend Items - Dark Theme */
+.trend-item {
+    -fx-padding: 8;
+    -fx-background-color: #0f172a;
+    -fx-background-radius: 8;
+    -fx-spacing: 10;
+}
+
+.trend-month {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f1f5f9;
+}
+
+.trend-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #94a3b8;
+    -fx-min-width: 30;
+}
+
+.trend-value {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-text-overrun: ellipsis;
+}
+
+.trend-value.income {
+    -fx-text-fill: #4ade80;
+}
+
+.trend-value.expense {
+    -fx-text-fill: #f87171;
+}
+
+.trend-saving {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-min-width: 60;
+}
+
+.trend-saving.positive {
+    -fx-text-fill: #4ade80;
+}
+
+.trend-saving.negative {
+    -fx-text-fill: #f87171;
+}
+
+/* Legend - Dark Theme */
+.legend-line {
+    -fx-background-radius: 2;
+}
+
+.income-line { -fx-background-color: #4ade80; }
+.expense-line { -fx-background-color: #f87171; }
+.saving-line { -fx-background-color: #60a5fa; }
+
+.legend-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #94a3b8;
+}
+
+/* Insight Containers - Dark Theme */
+.insight-container {
+    -fx-background-color: #1e293b;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 15, 0.4, 0, 5);
+}
+
+.insight-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f1f5f9;
+}
+
+.insight-icon {
+    -fx-fill: #60a5fa;
+}
+
+/* Goal Items - Dark Theme */
+.goal-item {
+    -fx-padding: 12;
+    -fx-background-color: #0f172a;
+    -fx-background-radius: 8;
+}
+
+.goal-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-text-fill: #f1f5f9;
+}
+
+.goal-progress {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #60a5fa;
+}
+
+.goal-target {
+    -fx-font-size: 11px;
+    -fx-text-fill: #94a3b8;
+}
+
+/* Progress Bars - Dark Theme */
+.progress-bar-container {
+    -fx-padding: 5 0;
+}
+
+.progress-bar {
+    -fx-background-color: #334155;
+    -fx-background-radius: 10;
+    -fx-min-height: 8;
+    -fx-pref-height: 8;
+}
+
+.progress-fill {
+    -fx-background-color: #4ade80;
+    -fx-background-radius: 10;
+    -fx-min-height: 8;
+    -fx-pref-height: 8;
+}
+
+.progress-fill.warning {
+    -fx-background-color: #fbbf24;
+}
+
+/* Insight Items - Dark Theme */
+.insight-item {
+    -fx-padding: 10;
+    -fx-background-radius: 8;
+}
+
+.insight-item.positive {
+    -fx-background-color: rgba(34, 197, 94, 0.1);
+    -fx-border-color: #4ade80;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+
+.insight-item.warning {
+    -fx-background-color: rgba(251, 191, 36, 0.1);
+    -fx-border-color: #fbbf24;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+
+.insight-item.suggestion {
+    -fx-background-color: rgba(96, 165, 250, 0.1);
+    -fx-border-color: #60a5fa;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+
+.insight-indicator {
+    -fx-fill: #94a3b8;
+}
+
+.insight-item.positive .insight-indicator {
+    -fx-fill: #4ade80;
+}
+
+.insight-item.warning .insight-indicator {
+    -fx-fill: #fbbf24;
+}
+
+.insight-item.suggestion .insight-indicator {
+    -fx-fill: #60a5fa;
+}
+
+.insight-text {
+    -fx-font-size: 13px;
+    -fx-text-fill: #f1f5f9;
+    -fx-wrap-text: true;
+}
+
+/* Statistics ScrollPane Styling - Dark Theme */
+.statistics-content {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane > .corner {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .track {
+    -fx-background-color: #1e293b;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #475569;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #64748b;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* Responsive text scaling for long numbers - Dark Theme */
+.metric-card .metric-value {
+    -fx-max-width: 180px;
+}
+
+.category-item .category-amount {
+    -fx-max-width: 140px;
+}
+.alert-card {
+    -fx-background-color: linear-gradient(to bottom right, #451a03, #7c2d12);
+    -fx-border-color: #fbbf24;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-border-width: 2;
+    -fx-padding: 16;
+}
+
+.alert-text {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #fbbf24;
+}
+
+.alert-icon {
+    -fx-fill: #fbbf24;
+}
+
+/* VBox and HBox Dark Styling */
+.vbox {
+    -fx-background-color: transparent;
+}
+
+.hbox {
+    -fx-background-color: transparent;
+}
+
+/* Label Dark Styling */
+.content-area Label {
+    -fx-text-fill: #f8fafc !important;
+}
+
+Label {
+    -fx-text-fill: #f8fafc;
+}
+
+/* Arc (Progress) Dark Styling */
+/* Commented out to allow individual arc colors
+Arc {
+    -fx-fill: #60a5fa;
+}
+*/
+
+.progress-arc-primary {
+    -fx-fill: #60a5fa;
+}
+
+.progress-arc-success {
+    -fx-fill: #34d399;
+}
+
+.progress-arc-warning {
+    -fx-fill: #fbbf24;
+}
+
+/* FontAwesome Icons Dark Mode */
+FontAwesomeIcon {
+    -fx-fill: #cbd5e1;
+}
+
+/* Override for non-stats labels in top bar */
+.top-bar Label:not(.user-info-label):not(.money-label) {
+    -fx-text-fill: #ffffff !important;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 1, 0.6, 0, 1);
+}
+
+/* Specific overrides for icons in dark mode */
+.sidebar-btn FontAwesomeIcon {
+    -fx-fill: #94a3b8;
+}
+
+.sidebar-btn:hover FontAwesomeIcon {
+    -fx-fill: #dbeafe;
+}
+
+.sidebar-btn.active FontAwesomeIcon,
+.sidebar-btn:pressed FontAwesomeIcon {
+    -fx-fill: #0f172a;
+}
+
+/* Add Category Button */
+.add-category-btn {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #475569;
+    -fx-border-width: 2;
+    -fx-border-style: dashed;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-cursor: hand;
+    -fx-padding: 20;
+}
+
+.add-category-btn:hover {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #60a5fa;
+}
+
+.add-icon {
+    -fx-fill: #94a3b8;
+    -fx-font-size: 24px;
+}
+
+.add-category-btn:hover .add-icon {
+    -fx-fill: #60a5fa;
+}
+
+/* Clickable Category Cards */
+.clickable-category {
+    -fx-cursor: hand;
+}
+
+.clickable-category:hover {
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 12, 0, 0, 3);
+}
+
+.category-card {
+    -fx-background-radius: 12px;
+    -fx-background-color: #374151;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 6, 0, 0, 2);
+    -fx-padding: 15px;
+}
+
+.progress-arc-danger {
+    -fx-stroke: #f87171;
+    -fx-stroke-width: 4;
+}
+
+.progress-arc-success {
+    -fx-stroke: #34d399;
+    -fx-stroke-width: 4;
+}
+
+.progress-arc-warning {
+    -fx-stroke: #fbbf24;
+    -fx-stroke-width: 4;
+}
+
+/* Scrollbar Styling */
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .track {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 8;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #475569;
+    -fx-background-radius: 8;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #64748b;
+}
+
+/* Separator Modern Style */
+.modern-separator {
+    -fx-background-color: #334155;
+    -fx-pref-height: 1;
+}
+
+/* Top Bar Separator */
+.top-bar Separator {
+    -fx-background-color: rgba(255, 255, 255, 0.25);
+    -fx-pref-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 2, 0.6, 0, 0);
+}
+
+/* ComboBox Modern Style */
+.modern-combobox {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #334155;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-border-width: 1.5;
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+    -fx-padding: 10 12;
+    -fx-text-fill: #f8fafc;
+}
+
+.modern-combobox:hover {
+    -fx-border-color: #475569;
+}
+
+.modern-combobox:focused {
+    -fx-border-color: #60a5fa;
+    -fx-background-color: #1e293b;
+}
+
+/* TextArea Modern Style */
+.modern-textarea {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #334155;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-border-width: 1.5;
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+    -fx-padding: 12;
+    -fx-text-fill: #f8fafc;
+    -fx-prompt-text-fill: #64748b;
+}
+
+.modern-textarea:focused {
+    -fx-border-color: #60a5fa;
+    -fx-background-color: #1e293b;
+}
+
+/* Animation Support */
+.fade-in {
+    -fx-opacity: 0.0;
+}
+
+.slide-in {
+    -fx-translate-x: -100;
+}
+
+/* Theme Transition Classes */
+.theme-transition {
+    -fx-transition: -fx-background-color 0.6s ease-in-out,
+                   -fx-text-fill 0.6s ease-in-out,
+                   -fx-border-color 0.6s ease-in-out;
+}
+
+/* Utility Classes */
+.text-center {
+    -fx-text-alignment: center;
+}
+
+.font-bold {
+    -fx-font-weight: bold;
+}
+
+.text-sm {
+    -fx-font-size: 12px;
+}
+
+.text-lg {
+    -fx-font-size: 16px;
+}
+
+.text-xl {
+    -fx-font-size: 18px;
+}
+
+.text-2xl {
+    -fx-font-size: 22px;
+}
+
+.text-3xl {
+    -fx-font-size: 28px;
+}
+
+/* ======================== MODAL STYLES - DARK THEME ======================== */
+
+.modal-container {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 20;
+    -fx-border-color: #334155;
+    -fx-border-radius: 20;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 50, 0.6, 0, 10);
+}
+
+.modal-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f1f5f9;
+}
+
+.modal-icon {
+    -fx-fill: #60a5fa;
+}
+
+.modal-input {
+    -fx-min-height: 45px;
+    -fx-font-size: 14px;
+}
+
+.modal-btn {
+    -fx-min-height: 45px;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+}
+
+.secondary-btn {
+    -fx-background-color: #334155;
+    -fx-border-color: #475569;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-text-fill: #cbd5e1;
+    -fx-cursor: hand;
+    -fx-background-radius: 8;
+    -fx-padding: 12 20;
+}
+
+.secondary-btn:hover {
+    -fx-background-color: #475569;
+    -fx-border-color: #64748b;
+    -fx-text-fill: #f1f5f9;
+}
+
+/* Color Picker Buttons - Dark Theme */
+.color-picker-btn {
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-max-width: 40px;
+    -fx-max-height: 40px;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-width: 3;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+}
+
+.color-picker-btn:hover {
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
+
+.color-picker-btn.selected {
+    -fx-border-color: #f1f5f9;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 12, 0.7, 0, 3);
+}
+
+.color-primary { -fx-background-color: #3b82f6; }
+.color-success { -fx-background-color: #22c55e; }
+.color-warning { -fx-background-color: #f59e0b; }
+.color-danger { -fx-background-color: #ef4444; }
+.color-purple { -fx-background-color: #8b5cf6; }
+
+/* Detail Modal Styles - Dark Theme */
+.detail-card {
+    -fx-background-color: #0f172a;
+    -fx-background-radius: 12;
+    -fx-border-color: #334155;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.4), 8, 0.5, 0, 3);
+}
+
+.detail-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 12, 0.6, 0, 5);
+}
+
+.category-color-indicator {
+    -fx-stroke: #f1f5f9;
+    -fx-stroke-width: 3;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 6, 0.7, 0, 2);
+}
+
+.progress-percentage-text {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #60a5fa;
+}
+
+.category-progress-bar {
+    -fx-min-height: 12px;
+    -fx-max-height: 12px;
+    -fx-background-radius: 6;
+}
+
+.category-progress-bar .bar {
+    -fx-background-radius: 6;
+    -fx-background-insets: 0;
+}
+
+.progress-bar-normal .bar { 
+    -fx-background-color: linear-gradient(to right, #22c55e, #16a34a);
+}
+
+.progress-bar-warning .bar { 
+    -fx-background-color: linear-gradient(to right, #f59e0b, #d97706);
+}
+
+.progress-bar-danger .bar { 
+    -fx-background-color: linear-gradient(to right, #ef4444, #dc2626);
+}
+
+.category-progress-bar .track {
+    -fx-background-color: #334155;
+    -fx-background-radius: 6;
+    -fx-background-insets: 0;
+}
+
+/* Modal Input Fields - Dark Theme Override */
+.modal-container .modern-textfield {
+    -fx-background-color: #0f172a !important;
+    -fx-border-color: #475569;
+    -fx-text-fill: #f1f5f9 !important;
+    -fx-prompt-text-fill: #94a3b8;
+}
+
+.modal-container .modern-textfield:focused {
+    -fx-border-color: #60a5fa;
+    -fx-background-color: #1e293b !important;
+}
+
+.modal-container .input-label {
+    -fx-text-fill: #cbd5e1 !important;
+}
+
+/* Modal Form Section - Dark Theme */
+.modal-container .form-section {
+    -fx-background-color: #0f172a !important;
+    -fx-border-color: #334155;
+}
+
+.modal-container .section-title {
+    -fx-text-fill: #f1f5f9 !important;
+}
+
+/* Modal Table - Dark Theme */
+.modal-container .modern-table {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #334155;
+    -fx-border-radius: 12 12 0 0;
+    -fx-background-radius: 12 12 0 0;
+}
+
+.modal-container .modern-table .column-header {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #cbd5e1;
+    -fx-border-color: #334155;
+}
+
+.modal-container .modern-table .table-row-cell {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: #f1f5f9;
+}
+
+.modal-container .modern-table .table-row-cell:selected {
+    -fx-background-color: #1e40af;
+    -fx-text-fill: #dbeafe;
+}
+
+.modal-container .modern-table .table-row-cell:hover {
+    -fx-background-color: #1e293b;
+}
+
+/* Income Pane Specific Styling - Dark Theme */
+#incomePane {
+    -fx-background-color: transparent;
+}
+
+#incomePane .form-section {
+    -fx-background-color: #1e293b !important;
+    -fx-border-color: #334155;
+    -fx-border-width: 1;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+}
+
+#incomePane .section-title {
+    -fx-text-fill: #f8fafc !important;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+/* Income Table Specific - Dark Theme */
+#incomeTable {
+    -fx-background-color: #1e293b !important;
+    -fx-border-color: #334155;
+    -fx-border-radius: 12 12 0 0;
+    -fx-background-radius: 12 12 0 0;
+    -fx-border-width: 1;
+}
+
+#incomeTable .column-header {
+    -fx-background-color: #0f172a !important;
+    -fx-text-fill: #cbd5e1 !important;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-border-color: #334155;
+    -fx-padding: 12;
+}
+
+#incomeTable .table-row-cell {
+    -fx-background-color: #1e293b !important;
+    -fx-text-fill: #f8fafc !important;
+    -fx-font-size: 14px;
+    -fx-padding: 10;
+    -fx-border-color: #334155;
+}
+
+#incomeTable .table-row-cell:selected {
+    -fx-background-color: #1e40af !important;
+    -fx-text-fill: #dbeafe !important;
+}
+
+#incomeTable .table-row-cell:hover {
+    -fx-background-color: #334155 !important;
+    -fx-text-fill: #ffffff !important;
+}
+
+#incomeTable .table-cell {
+    -fx-text-fill: #f8fafc !important;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1 0;
+}
+
+#incomeTable .table-cell:selected {
+    -fx-text-fill: #dbeafe !important;
+}
+
+/* Income Form Labels - Dark Theme */
+#incomePane .input-label {
+    -fx-text-fill: #cbd5e1 !important;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+}
+
+#incomePane .modern-textfield {
+    -fx-background-color: #0f172a !important;
+    -fx-border-color: #334155;
+    -fx-text-fill: #f8fafc !important;
+    -fx-prompt-text-fill: #64748b;
+}
+
+#incomePane .modern-textfield:focused {
+    -fx-border-color: #60a5fa;
+    -fx-background-color: #1e293b !important;
+}
+
+#incomePane .modern-combobox {
+    -fx-background-color: #0f172a !important;
+    -fx-border-color: #334155;
+    -fx-text-fill: #f8fafc !important;
+}
+
+/* Income Table Placeholder - Dark Theme */
+#incomeTable .placeholder .label {
+    -fx-text-fill: #94a3b8 !important;
+    -fx-font-size: 14px;
+    -fx-font-style: italic;
+}
+
+/* Table Column Headers Specific Styling - Dark Theme */
+#incomeTable .column-header-background {
+    -fx-background-color: #0f172a;
+}
+
+#incomeTable .column-header-background .filler {
+    -fx-background-color: #0f172a;
+}
+
+#incomeTable .table-column {
+    -fx-alignment: center-left;
+}
+
+/* Income Buttons - Dark Theme */
+#incomePane .success-btn {
+    -fx-background-color: linear-gradient(to bottom right, #34d399, #10b981) !important;
+    -fx-text-fill: #0f172a !important;
+    -fx-font-weight: bold;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-padding: 12 24;
+    -fx-font-size: 14px;
+}
+
+#incomePane .success-btn:hover {
+    -fx-background-color: linear-gradient(to bottom right, #10b981, #059669) !important;
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+#incomePane .primary-btn {
+    -fx-background-color: linear-gradient(to bottom right, #60a5fa, #3b82f6) !important;
+    -fx-text-fill: #0f172a !important;
+    -fx-font-weight: bold;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-padding: 12 24;
+    -fx-font-size: 14px;
+}
+
+#incomePane .primary-btn:hover {
+    -fx-background-color: linear-gradient(to bottom right, #3b82f6, #2563eb) !important;
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+#incomePane .danger-btn {
+    -fx-background-color: linear-gradient(to bottom right, #f87171, #ef4444) !important;
+    -fx-text-fill: #f8fafc !important;
+    -fx-font-weight: bold;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-padding: 12 24;
+    -fx-font-size: 14px;
+}
+
+#incomePane .danger-btn:hover {
+    -fx-background-color: linear-gradient(to bottom right, #ef4444, #dc2626) !important;
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+/* Income Table Row Styling for Main Income - Dark Theme */
+#incomeTable .table-row-cell:main-income {
+    -fx-background-color: rgba(16, 185, 129, 0.1) !important;
+    -fx-border-color: #10b981;
+    -fx-border-width: 0 0 0 3px;
+}
+
+#incomeTable .table-row-cell:main-income:selected {
+    -fx-background-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+#incomeTable .table-row-cell:main-income .label {
+    -fx-text-fill: #34d399 !important;
+    -fx-font-weight: bold;
+}
+
+/* Info Text Styling - Dark Theme */
+.info-text {
+    -fx-text-fill: #94a3b8 !important;
+    -fx-font-size: 13px;
+    -fx-font-style: italic;
+    -fx-padding: 8 12 8 12;
+    -fx-background-color: rgba(59, 130, 246, 0.1);
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(59, 130, 246, 0.3);
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+}
+
+/* Modal Specific Metric Cards - Dark Theme */
+.modal-container .metric-primary {
+    -fx-border-color: #60a5fa;
+    -fx-border-width: 2 0 0 0;
+}
+
+.modal-container .metric-danger {
+    -fx-border-color: #f87171;
+    -fx-border-width: 2 0 0 0;
+}
+
+.modal-container .metric-success {
+    -fx-border-color: #4ade80;
+    -fx-border-width: 2 0 0 0;
+}
+
+.modal-container .metric-warning {
+    -fx-border-color: #fbbf24;
+    -fx-border-width: 2 0 0 0;
+}
+
+.modal-container .metric-icon {
+    -fx-fill: #94a3b8;
+}
+
+.modal-container .metric-value {
+    -fx-text-fill: #f1f5f9;
+}
+
+.modal-container .metric-label {
+    -fx-text-fill: #94a3b8;
+}
+
+/* Modal Animation Effects - Dark Theme */
+.modal-container {
+    -fx-scale-x: 0.95;
+    -fx-scale-y: 0.95;
+    -fx-opacity: 0.0;
+}
+
+.modal-container.show {
+    -fx-scale-x: 1.0;
+    -fx-scale-y: 1.0;
+    -fx-opacity: 1.0;
+}
+
+/* ======================== FLOATING CHATBOT BUTTON ======================== */
+.floating-chatbot-btn {
+    -fx-background-color: #4A90E2;
+    -fx-background-radius: 30px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 30px;
+    -fx-min-width: 60px;
+    -fx-pref-width: 60px;
+    -fx-min-height: 60px;
+    -fx-pref-height: 60px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 15, 0, 0, 3);
+}
+
+.floating-chatbot-btn:hover {
+    -fx-background-color: #357abd;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 20, 0, 0, 5);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.floating-chatbot-btn:pressed {
+    -fx-background-color: #2563eb;
+    -fx-scale-x: 0.95;
+    -fx-scale-y: 0.95;
+}
+
+.chatbot-icon {
+    -fx-fill: #ffffff;
+    -fx-font-size: 24px;
+}
+
+/* ======================== HOME DASHBOARD DARK THEME ======================== */
+
+/* Category Cards - Dark Theme */
+.category-card {
+    -fx-background-color: #1e293b !important;
+    -fx-border-color: #334155;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+}
+
+.category-card:hover {
+    -fx-background-color: #334155;
+    -fx-border-color: #475569;
+}
+
+/* Add Category Button - Dark Theme */
+.add-category-btn {
+    -fx-background-color: #1e293b !important;
+    -fx-border-color: #334155;
+    -fx-border-width: 2;
+    -fx-border-style: dashed;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+}
+
+.add-category-btn:hover {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #475569;
+}
+
+.add-category-label {
+    -fx-text-fill: #9ca3af;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+}
+
+.add-icon {
+    -fx-fill: #6b7280;
+}
+
+.add-category-btn:hover .add-icon {
+    -fx-fill: #9ca3af;
+}
+
+.add-category-btn:hover .add-category-label {
+    -fx-text-fill: #d1d5db;
+}
+
+/* Expense Status Container - Dark Theme */
+.expense-status-container {
+    -fx-background-color: transparent;
+}
+
+.expense-status-item {
+    -fx-background-color: #1e293b !important;
+    -fx-border-color: #334155;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 15;
+}
+
+.expense-status-item:hover {
+    -fx-background-color: #334155;
+    -fx-border-color: #475569;
+}
+
+/* Text Colors for Dark Theme */
+.section-title {
+    -fx-text-fill: #f9fafb;
+}
+
+.overview-subtitle {
+    -fx-text-fill: #d1d5db;
+}
+
+.category-name-status {
+    -fx-text-fill: #f9fafb;
+}
+
+.expense-amount {
+    -fx-text-fill: #e5e7eb;
+}
+
+.budget-info {
+    -fx-text-fill: #9ca3af;
+}
+
+.remaining-amount {
+    -fx-text-fill: #9ca3af;
+}
+
+.progress-percentage-mini {
+    -fx-text-fill: #d1d5db;
+}
+
+/* Progress Track - Dark Theme */
+.progress-track {
+    -fx-background-color: #374151;
+}
+
+/* Status Labels - Dark Theme */
+.status-excellent {
+    -fx-background-color: #064e3b;
+    -fx-text-fill: #a7f3d0;
+}
+
+.status-good {
+    -fx-background-color: #1e3a8a;
+    -fx-text-fill: #bfdbfe;
+}
+
+.status-warning {
+    -fx-background-color: #78350f;
+    -fx-text-fill: #fcd34d;
+}
+
+.status-danger {
+    -fx-background-color: #7f1d1d;
+    -fx-text-fill: #fca5a5;
+}
+
+.parent-expense-status-container {
+    -fx-background-color: #1e293b !important;
+}
+
+/* Expense Status ScrollPane - Dark Theme */
+.expense-status-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.expense-status-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.expense-status-scroll > .corner {
+    -fx-background-color: transparent;
+}
+
+/* Expense Status ScrollPane Wrapper - Dark Theme */
+.expense-status-scroll-wrapper {
+    -fx-background-color: #1e293b !important;
+    -fx-border-color: #334155;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-border-width: 1;
+    -fx-padding: 0;
+}
+
+/* Expense Status ScrollPane Scrollbar - Dark Theme */
+.expense-status-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-padding: 0 2 0 0;
+}
+
+.expense-status-scroll .scroll-bar:vertical .track {
+    -fx-background-color: #0f172a;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.expense-status-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #475569;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.expense-status-scroll .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #64748b;
+}
+
+.expense-status-scroll .scroll-bar:vertical .increment-button,
+.expense-status-scroll .scroll-bar:vertical .decrement-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+/* Remove chart arc borders - Dark Theme */
+.chart-pie .data {
+    -fx-stroke: transparent !important;
+    -fx-stroke-width: 0 !important;
+}
+
+.chart-pie .chart-pie-label-line {
+    -fx-stroke: transparent !important;
+    -fx-stroke-width: 0 !important;
+}
+
+.chart .chart-content .chart-pie-label-line {
+    -fx-stroke: transparent !important;
+}
+
+.chart .chart-content .data {
+    -fx-stroke: transparent !important;
+}
+
+.chart-pie-label {
+    -fx-stroke: transparent !important;
+}
+
+.top-left-border-table {
+    -fx-border-radius: 12 0 0 0;
+}
+
+.top-right-border-table {
+    -fx-border-radius: 0 12 0 0;
+}
+
+/* Expense Table Specific - Dark Theme (Match Income Table) */
+#expenseHistoryTable {
+    -fx-background-color: #1e293b !important;
+    -fx-border-color: #334155;
+    -fx-border-radius: 12 12 0 0;
+    -fx-background-radius: 12 12 0 0;
+    -fx-border-width: 1;
+}
+#expenseHistoryTable .column-header {
+    -fx-background-color: #0f172a !important;
+    -fx-text-fill: #cbd5e1 !important;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-border-color: #334155;
+    -fx-padding: 12;
+}
+#expenseHistoryTable .table-row-cell {
+    -fx-background-color: #1e293b !important;
+    -fx-text-fill: #f8fafc !important;
+    -fx-font-size: 14px;
+    -fx-padding: 10;
+    -fx-border-color: #334155;
+}
+#expenseHistoryTable .table-row-cell:selected {
+    -fx-background-color: #1e40af !important;
+    -fx-text-fill: #dbeafe !important;
+}
+#expenseHistoryTable .table-row-cell:hover {
+    -fx-background-color: #334155 !important;
+    -fx-text-fill: #ffffff !important;
+}
+#expenseHistoryTable .table-cell {
+    -fx-text-fill: #f8fafc !important;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1 0;
+}
+#expenseHistoryTable .table-cell:selected {
+    -fx-text-fill: #dbeafe !important;
+}
+#expenseHistoryTable .placeholder .label {
+    -fx-text-fill: #94a3b8 !important;
+    -fx-font-size: 14px;
+    -fx-font-style: italic;
+}
+#expenseHistoryTable .column-header-background {
+    -fx-background-color: #0f172a;
+}
+#expenseHistoryTable .column-header-background .filler {
+    -fx-background-color: #0f172a;
+}
+#expenseHistoryTable .table-column {
+    -fx-alignment: center-left;
+}

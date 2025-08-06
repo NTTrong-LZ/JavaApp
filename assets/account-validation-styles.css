@@ -1,0 +1,91 @@
+/* Account Form Validation Styles */
+
+.error-field {
+    -fx-border-color: #ef4444 !important;
+    -fx-border-width: 2px !important;
+    -fx-border-radius: 4px;
+    -fx-background-color: rgba(239, 68, 68, 0.1);
+}
+
+.error-field:focused {
+    -fx-border-color: #dc2626 !important;
+    -fx-background-color: rgba(239, 68, 68, 0.15);
+    -fx-effect: dropshadow(one-pass-box, rgba(239, 68, 68, 0.3), 4, 0, 0, 0);
+}
+
+/* Success/Valid field styling */
+.valid-field {
+    -fx-border-color: #10b981 !important;
+    -fx-border-width: 2px !important;
+    -fx-border-radius: 4px;
+    -fx-background-color: rgba(16, 185, 129, 0.1);
+}
+
+.valid-field:focused {
+    -fx-border-color: #059669 !important;
+    -fx-background-color: rgba(16, 185, 129, 0.15);
+    -fx-effect: dropshadow(one-pass-box, rgba(16, 185, 129, 0.3), 4, 0, 0, 0);
+}
+
+/* Dark theme adjustments */
+.dark-theme .error-field {
+    -fx-border-color: #fca5a5 !important;
+    -fx-background-color: rgba(252, 165, 165, 0.15);
+}
+
+.dark-theme .error-field:focused {
+    -fx-border-color: #ef4444 !important;
+    -fx-background-color: rgba(252, 165, 165, 0.2);
+}
+
+.dark-theme .valid-field {
+    -fx-border-color: #6ee7b7 !important;
+    -fx-background-color: rgba(110, 231, 183, 0.15);
+}
+
+.dark-theme .valid-field:focused {
+    -fx-border-color: #10b981 !important;
+    -fx-background-color: rgba(110, 231, 183, 0.2);
+}
+
+/* Validation tooltip styles */
+.validation-tooltip {
+    -fx-background-color: #ef4444;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-padding: 5px 10px;
+    -fx-background-radius: 4px;
+    -fx-effect: dropshadow(one-pass-box, rgba(0, 0, 0, 0.3), 6, 0, 0, 2);
+}
+
+/* Form field enhancement */
+.modern-textfield, .modern-textarea {
+    -fx-transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.modern-textfield:focused, .modern-textarea:focused {
+    -fx-border-color: #3b82f6 !important;
+    -fx-background-color: rgba(59, 130, 246, 0.05);
+}
+
+/* Save button enhancement based on form validity */
+.form-invalid .success-btn {
+    -fx-opacity: 0.6;
+}
+
+.form-valid .success-btn {
+    -fx-opacity: 1.0;
+    -fx-effect: dropshadow(one-pass-box, rgba(16, 185, 129, 0.4), 8, 0, 0, 2);
+}
+
+/* Character count for description */
+.character-count {
+    -fx-font-size: 11px;
+    -fx-text-fill: #6b7280;
+    -fx-alignment: center-right;
+}
+
+.character-count.over-limit {
+    -fx-text-fill: #ef4444;
+    -fx-font-weight: bold;
+} 

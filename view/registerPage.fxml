@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+
+<AnchorPane prefHeight="580.0" prefWidth="950.0" styleClass="register-root" stylesheets="@../assets/register-styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.registerController">
+   <children>
+      <!-- Background Gradient - moved behind content -->
+      <Rectangle arcHeight="0.0" arcWidth="0.0" height="580.0" mouseTransparent="true" styleClass="background-gradient" width="950.0" />
+      
+      <!-- Background Blur Elements - moved behind content -->
+      <StackPane layoutX="120.0" layoutY="60.0" mouseTransparent="true" styleClass="blur-circle-1" />
+      <StackPane layoutX="700.0" layoutY="350.0" mouseTransparent="true" styleClass="blur-circle-2" />
+      <StackPane layoutX="800.0" layoutY="80.0" mouseTransparent="true" styleClass="blur-circle-3" />
+      <StackPane layoutX="40.0" layoutY="400.0" mouseTransparent="true" styleClass="blur-circle-4" />
+      
+      <!-- Main Container - now on top -->
+      <HBox alignment="CENTER" prefHeight="580.0" prefWidth="950.0" spacing="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <!-- Left Panel - Branding -->
+            <VBox alignment="CENTER" prefWidth="400.0" spacing="20.0" styleClass="branding-panel">
+               <children>
+                  <VBox alignment="CENTER" spacing="12.0">
+                     <children>
+                        <StackPane styleClass="logo-container">
+                           <children>
+                              <FontAwesomeIcon glyphName="SHIELD" size="3.5em" styleClass="logo-icon" />
+                           </children>
+                        </StackPane>
+                        <Label styleClass="brand-title" text="Tham Gia" />
+                        <Label styleClass="brand-subtitle" text="Bắt đầu hành trình quản lý tài chính của bạn" />
+                     </children>
+                  </VBox>
+                  
+                  <VBox alignment="CENTER" spacing="12.0" styleClass="features-list">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="feature-item">
+                           <children>
+                              <FontAwesomeIcon glyphName="ROCKET" size="1.1em" styleClass="feature-icon" />
+                              <Label styleClass="feature-text" text="Thiết lập nhanh chóng" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="feature-item">
+                           <children>
+                              <FontAwesomeIcon glyphName="LOCK" size="1.1em" styleClass="feature-icon" />
+                              <Label styleClass="feature-text" text="Bảo mật cao cấp" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="feature-item">
+                           <children>
+                              <FontAwesomeIcon glyphName="CLOUD" size="1.1em" styleClass="feature-icon" />
+                              <Label styleClass="feature-text" text="Đồng bộ đa thiết bị" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="feature-item">
+                           <children>
+                              <FontAwesomeIcon glyphName="HEART" size="1.1em" styleClass="feature-icon" />
+                              <Label styleClass="feature-text" text="Miễn phí mãi mãi" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  
+                  <VBox alignment="CENTER" spacing="10.0" styleClass="register-benefits">
+                     <children>
+                        <Label styleClass="benefit-title" text="Tại sao chọn chúng tôi?" />
+                        <Label styleClass="benefit-desc" text="Hơn 10,000+ người dùng đã tin tưởng và sử dụng ứng dụng để quản lý tài chính hiệu quả." />
+                     </children>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="30.0" left="35.0" right="35.0" top="30.0" />
+               </padding>
+            </VBox>
+            
+            <!-- Right Panel - Register Form -->
+            <VBox alignment="CENTER" prefHeight="580.0" prefWidth="550.0" spacing="0.0" styleClass="form-panel">
+               <children>
+                  <VBox alignment="CENTER" maxWidth="380.0" prefWidth="340.0" spacing="20.0" styleClass="register-card">
+                     <children>
+                        <!-- Header -->
+                        <VBox alignment="CENTER" spacing="8.0" styleClass="form-header">
+                           <children>
+                              <Label styleClass="form-title" text="Tạo Tài Khoản" />
+                              <Label styleClass="form-subtitle" text="Điền thông tin để tạo tài khoản mới và bắt đầu trải nghiệm" />
+                           </children>
+                        </VBox>
+                        
+                        <!-- Form Fields -->
+                        <VBox spacing="15.0" styleClass="form-fields">
+                           <children>
+                              <!-- Username Field -->
+                              <VBox spacing="6.0" styleClass="input-group">
+                                 <children>
+                                    <Label styleClass="input-label" text="Tên đăng nhập" />
+                                    <HBox alignment="CENTER_LEFT" styleClass="input-container">
+                                       <children>
+                                          <FontAwesomeIcon glyphName="USER" styleClass="input-icon" />
+                                          <TextField fx:id="txtUsername" promptText="Nhập tên đăng nhập" styleClass="modern-textfield" />
+                                       </children>
+                                    </HBox>
+                                    <HBox fx:id="error_username" styleClass="error-container" visible="false">
+                                       <children>
+                                          <FontAwesomeIcon glyphName="EXCLAMATION_TRIANGLE" styleClass="error-icon" />
+                                          <Label styleClass="error-text" text="Tên đăng nhập không hợp lệ" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                              
+                              <!-- Password Field -->
+                              <VBox spacing="6.0" styleClass="input-group">
+                                 <children>
+                                    <Label styleClass="input-label" text="Mật khẩu" />
+                                    <HBox alignment="CENTER_LEFT" styleClass="input-container">
+                                       <children>
+                                          <FontAwesomeIcon glyphName="LOCK" styleClass="input-icon" />
+                                          <PasswordField fx:id="txtPassword" promptText="Tạo mật khẩu mạnh" styleClass="modern-textfield" />
+                                          <Button styleClass="password-toggle-btn">
+                                             <graphic>
+                                                <FontAwesomeIcon glyphName="EYE" styleClass="toggle-icon" />
+                                             </graphic>
+                                          </Button>
+                                       </children>
+                                    </HBox>
+                                    <HBox fx:id="error_password" styleClass="error-container" visible="false">
+                                       <children>
+                                          <FontAwesomeIcon glyphName="EXCLAMATION_TRIANGLE" styleClass="error-icon" />
+                                          <Label styleClass="error-text" text="Mật khẩu phải có ít nhất 6 ký tự" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                              
+                              <!-- Confirm Password Field -->
+                              <VBox spacing="6.0" styleClass="input-group">
+                                 <children>
+                                    <Label styleClass="input-label" text="Xác nhận mật khẩu" />
+                                    <HBox alignment="CENTER_LEFT" styleClass="input-container">
+                                       <children>
+                                          <FontAwesomeIcon glyphName="SHIELD" styleClass="input-icon" />
+                                          <PasswordField fx:id="txtConfirmPassword" promptText="Nhập lại mật khẩu" styleClass="modern-textfield" />
+                                          <Button styleClass="password-toggle-btn">
+                                             <graphic>
+                                                <FontAwesomeIcon glyphName="EYE" styleClass="toggle-icon" />
+                                             </graphic>
+                                          </Button>
+                                       </children>
+                                    </HBox>
+                                    <HBox fx:id="error_confirm" styleClass="error-container" visible="false">
+                                       <children>
+                                          <FontAwesomeIcon glyphName="EXCLAMATION_TRIANGLE" styleClass="error-icon" />
+                                          <Label styleClass="error-text" text="Mật khẩu xác nhận không khớp" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </VBox>
+                        
+                        <!-- Terms and Conditions -->
+                        <VBox alignment="CENTER" spacing="8.0" styleClass="terms-container">
+                           <children>
+                              <HBox alignment="CENTER" spacing="8.0">
+                                 <children>
+                                    <FontAwesomeIcon glyphName="INFO_CIRCLE" styleClass="terms-icon" />
+                                    <Label styleClass="terms-text" text="Bằng việc đăng ký, bạn đồng ý với" />
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER" spacing="5.0">
+                                 <children>
+                                    <Hyperlink styleClass="terms-link" text="Điều khoản dịch vụ" />
+                                    <Label styleClass="terms-text" text="và" />
+                                    <Hyperlink styleClass="terms-link" text="Chính sách bảo mật" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        
+                        <!-- Register Button -->
+                        <Button fx:id="btnRegister" maxWidth="1.7976931348623157E308" styleClass="primary-button" text="TẠO TÀI KHOẢN">
+                           <graphic>
+                              <FontAwesomeIcon glyphName="USER_PLUS" styleClass="button-icon" />
+                           </graphic>
+                        </Button>
+                        
+                        <!-- Footer Links -->
+                        <VBox alignment="CENTER" spacing="8.0" styleClass="form-footer">
+                           <children>
+                              <Hyperlink fx:id="loginLink" styleClass="login-link" text="Đã có tài khoản? Đăng nhập ngay" />
+                           </children>
+                        </VBox>
+                     </children>
+                     <padding>
+                        <Insets bottom="25.0" left="30.0" right="30.0" top="25.0" />
+                     </padding>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      
+      <!-- Close Button -->
+      <Button fx:id="closeBtn" layoutX="900.0" layoutY="10.0" styleClass="close-button" AnchorPane.rightAnchor="15.0" AnchorPane.topAnchor="15.0">
+         <graphic>
+            <FontAwesomeIcon glyphName="TIMES" styleClass="close-icon" />
+         </graphic>
+      </Button>
+      
+      <!-- Alert Container - for ModernAlert notifications -->
+      <AnchorPane fx:id="alertContainer" mouseTransparent="true" prefHeight="580.0" prefWidth="950.0" 
+                  AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" 
+                  AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+   </children>
+</AnchorPane>

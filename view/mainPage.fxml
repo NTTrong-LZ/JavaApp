@@ -1,0 +1,682 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Arc?>
+
+<AnchorPane fx:id="mainDashboard" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1500.0" styleClass="main-dashboard" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.mainController">
+   <children>
+      <BorderPane prefHeight="700.0" prefWidth="1200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <top>
+            <AnchorPane prefHeight="80.0" prefWidth="1200.0" styleClass="top-bar" BorderPane.alignment="CENTER">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="15.0" AnchorPane.leftAnchor="20.0" AnchorPane.topAnchor="20.0">
+                     <children>
+                        <FontAwesomeIcon fill="WHITE" glyphName="USER" size="2.5em" />
+                        <VBox spacing="2.0">
+                           <children>
+                              <Label styleClass="main-title" text="CHI TIÊU CÁ NHÂN" />
+                              <Label fx:id="userNameLabel" styleClass="user-info-label" text="Chào mừng, [Tên người dùng]" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  
+                  <HBox alignment="CENTER" spacing="30.0" AnchorPane.leftAnchor="400.0" AnchorPane.topAnchor="20.0">
+                     <children>
+                        <VBox alignment="CENTER" spacing="4.0">
+                           <children>
+                              <Label styleClass="user-info-label" text="Đã Chi Tiêu" />
+                              <Label fx:id="totalSpentLabel" styleClass="money-label" text="0 VNĐ" />
+                           </children>
+                        </VBox>
+                        <Separator orientation="VERTICAL" prefHeight="40.0" />
+                        <VBox alignment="CENTER" spacing="4.0">
+                           <children>
+                              <Label styleClass="user-info-label" text="Còn Lại" />
+                              <Label fx:id="remainingLabel" styleClass="money-label" text="0 VNĐ" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  
+                  <HBox alignment="CENTER_RIGHT" spacing="10.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="15.0">
+                     <children>
+                        <Button fx:id="mainSettingBtn" styleClass="main-control-btn" text="CÀI ĐẶT">
+                           <graphic>
+                              <FontAwesomeIcon fill="#60a5fa" glyphName="COG" size="1.5em" />
+                           </graphic>
+                        </Button>
+                        <Button fx:id="mainLogoutBtn" styleClass="main-control-btn" text="ĐĂNG XUẤT">
+                           <graphic>
+                              <FontAwesomeIcon fill="#60a5fa" glyphName="SIGN_OUT" size="1.5em" />
+                           </graphic>
+                        </Button>
+                        <Button fx:id="mainMinimizeBtn" styleClass="main-control-btn">
+                           <graphic>
+                              <FontAwesomeIcon fill="#60a5fa" glyphName="MINUS" size="1.2em" />
+                           </graphic>
+                        </Button>
+                        <Button fx:id="mainCloseBtn" styleClass="main-close-btn">
+                           <graphic>
+                              <FontAwesomeIcon fill="#ef4444" glyphName="CLOSE" size="1.2em" />
+                           </graphic>
+                        </Button>
+                     </children>
+                  </HBox>
+               </children>
+            </AnchorPane>
+         </top>
+         <left>
+            <VBox prefHeight="620.0" prefWidth="250.0" styleClass="left-bar" BorderPane.alignment="CENTER">
+               <children>
+                  <VBox spacing="8.0">
+                     <children>
+                        <Button fx:id="slidebarHomeBtn" alignment="BASELINE_LEFT" prefHeight="50.0" prefWidth="220.0" styleClass="sidebar-btn" text="TRANG CHỦ">
+                           <graphic>
+                              <FontAwesomeIcon glyphName="HOME" size="1.5em" />
+                           </graphic>
+                        </Button>
+                        <Button fx:id="slidebarAccountBtn" alignment="BASELINE_LEFT" prefWidth="220.0" styleClass="sidebar-btn" text="QUẢN LÝ TÀI KHOẢN">
+                           <graphic>
+                              <FontAwesomeIcon glyphName="USER" size="1.5em" />
+                           </graphic>
+                        </Button>
+                        <Button fx:id="slidebarPayBtn" alignment="BASELINE_LEFT" prefWidth="220.0" styleClass="sidebar-btn" text="QUẢN LÝ CHI TIÊU">
+                           <graphic>
+                              <FontAwesomeIcon glyphName="MONEY" size="1.5em" />
+                           </graphic>
+                        </Button>
+                        <Button fx:id="slidebarIncomeBtn" alignment="BASELINE_LEFT" prefWidth="220.0" styleClass="sidebar-btn" text="QUẢN LÝ THU NHẬP">
+                           <graphic>
+                              <FontAwesomeIcon glyphName="USD" size="1.5em" />
+                           </graphic>
+                        </Button>
+                        <Button fx:id="slidebarStatisticsBtn" alignment="BASELINE_LEFT" prefWidth="220.0" styleClass="sidebar-btn" text="BÁO CÁO THỐNG KÊ">
+                           <graphic>
+                              <FontAwesomeIcon glyphName="CALENDAR" size="1.5em" />
+                           </graphic>
+                        </Button>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="20.0" left="15.0" right="15.0" top="20.0" />
+                     </VBox.margin>
+                  </VBox>
+                  
+                  <VBox VBox.vgrow="ALWAYS" />
+                  
+                  <VBox spacing="8.0">
+                     <children>
+                        <Button fx:id="slidebarInfoBtn" alignment="BASELINE_LEFT" prefWidth="220.0" styleClass="sidebar-btn" text="THÔNG TIN ỨNG DỤNG">
+                           <graphic>
+                              <FontAwesomeIcon glyphName="INFO_CIRCLE" size="1.5em" />
+                           </graphic>
+                        </Button>
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="20.0" left="15.0" right="15.0" top="20.0" />
+                     </VBox.margin>
+                  </VBox>
+               </children>
+            </VBox>
+         </left>
+         <center>
+            <AnchorPane prefHeight="620.0" prefWidth="950.0" styleClass="content-area" BorderPane.alignment="CENTER">
+               <children>
+                  <!-- Home Dashboard -->
+                  <VBox fx:id="homePane" spacing="20.0" visible="false" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+                     <children>
+                        <!-- Dynamic Categories Row with Horizontal Scroll -->
+                        <VBox maxHeight="180.0" prefHeight="180.0" spacing="15.0" VBox.vgrow="NEVER">
+                           <children>
+                              <Label styleClass="section-title" text="Danh Mục Chi Tiêu" />
+                              <ScrollPane fitToHeight="true" hbarPolicy="AS_NEEDED" maxHeight="153.0" prefHeight="153.0" prefWidth="910.0" styleClass="category-scroll-pane" vbarPolicy="NEVER">
+                                 <content>
+                                    <HBox fx:id="categoryContainer" minHeight="140.0" prefHeight="140.0" spacing="15.0">
+                                       <children>
+                                          <!-- Categories will be dynamically loaded here -->
+                                          <VBox fx:id="addCategoryBtn" alignment="CENTER" maxHeight="120.0" maxWidth="120.0" minHeight="120.0" minWidth="120.0" prefHeight="120.0" prefWidth="120.0" spacing="10.0" styleClass="add-category-btn">
+                                             <children>
+                                                <FontAwesomeIcon glyphName="PLUS" size="2.0em" styleClass="add-icon" />
+                                                <Label styleClass="add-category-label" text="THÊM" textAlignment="CENTER" wrapText="true" />
+                                                <Label styleClass="add-category-label" text="DANH MỤC" textAlignment="CENTER" wrapText="true" />
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                       <padding>
+                                          <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                       </padding>
+                                    </HBox>
+                                 </content>
+                              </ScrollPane>
+                           </children>
+                        </VBox>
+                        
+                        <!-- Expense Status Overview -->
+                        <VBox spacing="15.0" styleClass="parent-expense-status-container" VBox.vgrow="ALWAYS">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="15.0">
+                                 <children>
+                                    <Label styleClass="section-title" text="Tình Trạng Chi Tiêu" />
+                                    <VBox alignment="CENTER" spacing="2.0" HBox.hgrow="ALWAYS">
+                                       <children>
+                                          <Label styleClass="overview-subtitle" text="Tổng quan chi tiêu theo danh mục" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                              
+                              <!-- Expense Status List -->
+                              <ScrollPane fitToWidth="true" hbarPolicy="NEVER" maxHeight="327.0" prefHeight="280.0" prefWidth="910.0" styleClass="expense-status-scroll" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+                                 <content>
+                                    <VBox styleClass="expense-status-scroll-wrapper">
+                                       <children>
+                                          <VBox fx:id="expenseStatusContainer" spacing="12.0" styleClass="expense-status-container">
+                                             <children>
+                                                <!-- Default expense status items - will be replaced dynamically -->
+                                          <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="expense-status-item">
+                                             <children>
+                                                <VBox alignment="CENTER" minWidth="50.0" prefWidth="50.0" spacing="2.0">
+                                                   <children>
+                                                      <Arc fx:id="foodProgressArc" length="126.0" radiusX="20.0" radiusY="20.0" startAngle="90.0" stroke="TRANSPARENT" strokeWidth="0" styleClass="category-progress-arc food-arc" />
+                                                      <Label styleClass="progress-percentage-mini" text="35%" />
+                                                   </children>
+                                                </VBox>
+                                                
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                   <children>
+                                                      <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                                         <children>
+                                                            <Label styleClass="category-name-status" text="Ăn Uống" />
+                                                            <VBox alignment="CENTER" maxHeight="12.0" maxWidth="12.0" minHeight="12.0" minWidth="12.0" prefHeight="12.0" prefWidth="12.0" styleClass="category-color-dot food-color" />
+                                                         </children>
+                                                      </HBox>
+                                                      <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                                         <children>
+                                                            <Label styleClass="expense-amount" text="3,500,000 VNĐ" />
+                                                            <Label styleClass="budget-info" text="/ 5,000,000 VNĐ" />
+                                                         </children>
+                                                      </HBox>
+                                                      <!-- Progress Bar -->
+                                                      <HBox alignment="CENTER_LEFT" styleClass="progress-bar-container-horizontal">
+                                                         <children>
+                                                            <VBox styleClass="progress-track" HBox.hgrow="ALWAYS">
+                                                               <children>
+                                                                  <VBox style="-fx-pref-width: 70%;" styleClass="progress-fill food-progress" />
+                                                               </children>
+                                                            </VBox>
+                                                         </children>
+                                                      </HBox>
+                                                   </children>
+                                                </VBox>
+                                                
+                                                <VBox alignment="CENTER_RIGHT" minWidth="80.0" spacing="2.0">
+                                                   <children>
+                                                      <Label styleClass="status-label status-warning" text="CẢNH BÁO" />
+                                                      <Label styleClass="remaining-amount" text="Còn: 1,500,000" />
+                                                   </children>
+                                                </VBox>
+                                             </children>
+                                          </HBox>
+                                          
+                                          <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="expense-status-item">
+                                             <children>
+                                                <VBox alignment="CENTER" minWidth="50.0" prefWidth="50.0" spacing="2.0">
+                                                   <children>
+                                                      <Arc fx:id="transportProgressArc" length="90.0" radiusX="20.0" radiusY="20.0" startAngle="90.0" stroke="TRANSPARENT" strokeWidth="0" styleClass="category-progress-arc transport-arc" />
+                                                      <Label styleClass="progress-percentage-mini" text="25%" />
+                                                   </children>
+                                                </VBox>
+                                                
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                   <children>
+                                                      <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                                         <children>
+                                                            <Label styleClass="category-name-status" text="Di Chuyển" />
+                                                            <VBox alignment="CENTER" maxHeight="12.0" maxWidth="12.0" minHeight="12.0" minWidth="12.0" prefHeight="12.0" prefWidth="12.0" styleClass="category-color-dot transport-color" />
+                                                         </children>
+                                                      </HBox>
+                                                      <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                                         <children>
+                                                            <Label styleClass="expense-amount" text="1,500,000 VNĐ" />
+                                                            <Label styleClass="budget-info" text="/ 2,000,000 VNĐ" />
+                                                         </children>
+                                                      </HBox>
+                                                      <!-- Progress Bar -->
+                                                      <HBox alignment="CENTER_LEFT" styleClass="progress-bar-container-horizontal">
+                                                         <children>
+                                                            <VBox styleClass="progress-track" HBox.hgrow="ALWAYS">
+                                                               <children>
+                                                                  <VBox style="-fx-pref-width: 75%;" styleClass="progress-fill transport-progress" />
+                                                               </children>
+                                                            </VBox>
+                                                         </children>
+                                                      </HBox>
+                                                   </children>
+                                                </VBox>
+                                                
+                                                <VBox alignment="CENTER_RIGHT" minWidth="80.0" spacing="2.0">
+                                                   <children>
+                                                      <Label styleClass="status-label status-good" text="BÌNH THƯỜNG" />
+                                                      <Label styleClass="remaining-amount" text="Còn: 500,000" />
+                                                   </children>
+                                                </VBox>
+                                             </children>
+                                          </HBox>
+                                          
+                                          <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="expense-status-item">
+                                             <children>
+                                                <VBox alignment="CENTER" minWidth="50.0" prefWidth="50.0" spacing="2.0">
+                                                   <children>
+                                                      <Arc fx:id="entertainmentProgressArc" length="54.0" radiusX="20.0" radiusY="20.0" startAngle="90.0" stroke="TRANSPARENT" strokeWidth="0" styleClass="category-progress-arc entertainment-arc" />
+                                                      <Label styleClass="progress-percentage-mini" text="15%" />
+                                                   </children>
+                                                </VBox>
+                                                
+                                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                                   <children>
+                                                      <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                                         <children>
+                                                            <Label styleClass="category-name-status" text="Giải Trí" />
+                                                            <VBox alignment="CENTER" maxHeight="12.0" maxWidth="12.0" minHeight="12.0" minWidth="12.0" prefHeight="12.0" prefWidth="12.0" styleClass="category-color-dot entertainment-color" />
+                                                         </children>
+                                                      </HBox>
+                                                      <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                                         <children>
+                                                            <Label styleClass="expense-amount" text="750,000 VNĐ" />
+                                                            <Label styleClass="budget-info" text="/ 1,500,000 VNĐ" />
+                                                         </children>
+                                                      </HBox>
+                                                      <!-- Progress Bar -->
+                                                      <HBox alignment="CENTER_LEFT" styleClass="progress-bar-container-horizontal">
+                                                         <children>
+                                                            <VBox styleClass="progress-track" HBox.hgrow="ALWAYS">
+                                                               <children>
+                                                                  <VBox style="-fx-pref-width: 50%;" styleClass="progress-fill entertainment-progress" />
+                                                               </children>
+                                                            </VBox>
+                                                         </children>
+                                                      </HBox>
+                                                   </children>
+                                                </VBox>
+                                                
+                                                <VBox alignment="CENTER_RIGHT" minWidth="80.0" spacing="2.0">
+                                                   <children>
+                                                      <Label styleClass="status-label status-excellent" text="TỐT" />
+                                                      <Label styleClass="remaining-amount" text="Còn: 750,000" />
+                                                   </children>
+                                                </VBox>
+                                             </children>
+                                          </HBox>
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                                             </padding>
+                                          </VBox>
+                                       </children>
+                                    </VBox>
+                                 </content>
+                              </ScrollPane>
+                           </children>
+                        </VBox>
+                        
+
+                     </children>
+                  </VBox>
+                  
+                  <!-- Account Management Pane -->
+                  <VBox fx:id="accountPane" spacing="20.0" visible="false" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+                     <children>
+                        <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <!-- Account Info Section -->
+                              <VBox spacing="15.0" styleClass="form-section" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="section-title" text="Thông Tin Tài Khoản" />
+                                    <VBox spacing="12.0">
+                                       <children>
+                                          <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                             <children>
+                                                <Label minWidth="150.0" styleClass="input-label" text="Tên tài khoản:" />
+                                                <Label fx:id="accountNameLabel" styleClass="user-info-label" text="[Tên tài khoản]" HBox.hgrow="ALWAYS" />
+                                             </children>
+                                          </HBox>
+                                          <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                             <children>
+                                                <Label minWidth="150.0" styleClass="input-label" text="Ngày tạo:" />
+                                                <Label fx:id="accountCreatedDateLabel" styleClass="section-subtitle" text="[Ngày tạo tài khoản]" HBox.hgrow="ALWAYS" />
+                                             </children>
+                                          </HBox>
+                                          <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                             <children>
+                                                <Label minWidth="150.0" styleClass="input-label" text="Số ngày sử dụng:" />
+                                                <Label fx:id="accountDaysUsedLabel" styleClass="section-subtitle" text="[Số ngày]" HBox.hgrow="ALWAYS" />
+                                             </children>
+                                          </HBox>
+                                          <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                             <children>
+                                                <Label minWidth="150.0" styleClass="input-label" text="Hiệu quả quản lý:" />
+                                                <Label fx:id="accountEfficiencyLabel" styleClass="section-subtitle" text="[Hiệu quả]" HBox.hgrow="ALWAYS" />
+                                             </children>
+                                          </HBox>
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="8.0">
+                                       <children>
+                                          <Label styleClass="input-label" text="Mô tả tài khoản:" />
+                                          <TextArea fx:id="accountDescriptionArea" prefRowCount="4" promptText="Thêm mô tả về tài khoản của bạn..." styleClass="modern-textarea" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </VBox>
+                              
+                              <!-- Account Settings Section -->
+                              <VBox spacing="15.0" styleClass="form-section" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="section-title" text="Cài Đặt Tài Khoản" />
+                                    <VBox spacing="15.0">
+                                       <children>
+                                          <VBox spacing="8.0">
+                                             <children>
+                                                <Label styleClass="input-label" text="Tên hiển thị:" />
+                                                <TextField fx:id="accountNameField" promptText="Nhập tên hiển thị mới" styleClass="modern-textfield" />
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="8.0">
+                                             <children>
+                                                <Label styleClass="input-label" text="Thu nhập hàng tháng:" />
+                                                <TextField fx:id="accountIncomeField" promptText="Nhập thu nhập (VNĐ)" styleClass="modern-textfield" />
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="12.0">
+                                       <children>
+                                          <Button fx:id="saveAccountBtn" maxWidth="1.7976931348623157E308" styleClass="success-btn" text="LƯU THÔNG TIN" />
+                                          <Button fx:id="changePasswordBtn" maxWidth="1.7976931348623157E308" styleClass="warning-btn" text="ĐỔI MẬT KHẨU" />
+                                          <Button fx:id="exportDataBtn" maxWidth="1.7976931348623157E308" styleClass="primary-btn" text="XUẤT DỮ LIỆU" />
+                                          <Button fx:id="deleteAccountBtn" maxWidth="1.7976931348623157E308" styleClass="danger-btn" text="XÓA TÀI KHOẢN" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  
+                  <!-- Expense Management Pane -->
+                  <VBox fx:id="payPane" spacing="20.0" visible="false" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+                     <children>
+                        <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <VBox spacing="15.0" styleClass="form-section" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="section-title" text="Các Khoản Chi Tiêu" />
+                                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="548.0" styleClass="expense-status-scroll" vbarPolicy="AS_NEEDED">
+                                       <content>
+                                          <VBox fx:id="payPaneExpenseSummaryContainer" styleClass="dashboard-card" VBox.vgrow="ALWAYS">
+                                             <children>
+                                                <Label styleClass="section-subtitle" text="Danh sách chi tiêu" />
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                             </padding>
+                                          </VBox>
+                                       </content>
+                                    </ScrollPane>
+                                 </children>
+                              </VBox>
+                              <VBox spacing="15.0" styleClass="form-section" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="section-title" text="Lịch Sử Chi Tiêu" />
+                                    <TableView fx:id="expenseHistoryTable" prefHeight="548.0" prefWidth="538.0" styleClass="modern-table" VBox.vgrow="ALWAYS">
+                                       <columns>
+                                          <TableColumn fx:id="colExpenseCategory" prefWidth="120.0" styleClass="top-left-border-table" text="Loại Chi Tiêu" />
+                                          <TableColumn fx:id="colExpenseDate" prefWidth="100.0" text="Ngày" />
+                                          <TableColumn fx:id="colExpenseAmount" prefWidth="120.0" text="Số Tiền" />
+                                          <TableColumn fx:id="colExpenseDescription" prefWidth="255.0" styleClass="top-right-border-table" text="Ghi Chú" />
+                                       </columns>
+                                    </TableView>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  
+                  <!-- Income Management Pane -->
+                  <VBox fx:id="incomePane" spacing="20.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+                     <children>
+                        <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <VBox spacing="15.0" styleClass="form-section" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="section-title" text="Nguồn Thu Nhập" />
+                                    <Label styleClass="info-text" text="💡 Thu nhập chính được thiết lập trong 'Quản lý tài khoản'. Bạn có thể thêm các nguồn thu nhập bổ sung khác ở bên phải." />
+                                    <TableView fx:id="incomeTable" prefHeight="442.0" prefWidth="510.0" styleClass="modern-table" VBox.vgrow="ALWAYS">
+                                      <columns>
+                                        <TableColumn fx:id="colIncomeName" prefWidth="150.0" styleClass="top-left-border-table" text="Tên Thu Nhập" />
+                                        <TableColumn fx:id="colIncomeType" prefWidth="100.0" text="Tính Theo" />
+                                        <TableColumn fx:id="colIncomeAmount" prefWidth="553.5999969482422" styleClass="top-right-border-table" text="Giá Trị" />
+                                      </columns>
+                                    </TableView>
+                                 </children>
+                              </VBox>
+                              
+                              <VBox spacing="15.0" styleClass="form-section" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="section-title" text="Thêm Thu Nhập" />
+                                    <VBox spacing="15.0">
+                                       <children>
+                                          <VBox spacing="8.0">
+                                             <children>
+                                                <Label styleClass="input-label" text="Tên thu nhập:" />
+                                                <TextField fx:id="incomeNameField" promptText="Ví dụ: Lương, Freelance..." styleClass="modern-textfield" />
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="8.0">
+                                             <children>
+                                                <Label styleClass="input-label" text="Tính theo:" />
+                                                <ComboBox fx:id="incomeTypeCombo" maxWidth="1.7976931348623157E308" promptText="Chọn loại" styleClass="modern-combobox" />
+                                             </children>
+                                          </VBox>
+                                          <VBox spacing="8.0">
+                                             <children>
+                                                <Label styleClass="input-label" text="Giá trị (VNĐ):" />
+                                                <TextField fx:id="incomeValueField" promptText="Nhập số tiền" styleClass="modern-textfield" />
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="12.0">
+                                       <children>
+                                          <Button fx:id="saveIncomeBtn" maxWidth="1.7976931348623157E308" styleClass="success-btn" text="LƯU THÔNG TIN" />
+                                          <Button fx:id="deleteIncomeBtn" maxWidth="1.7976931348623157E308" styleClass="danger-btn" text="XÓA THÔNG TIN" />
+                                          <Button fx:id="importExcelBtn" maxWidth="1.7976931348623157E308" styleClass="primary-btn" text="NHẬP TỪ EXCEL" visible="false" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  
+                  <!-- Statistics Report Pane with ScrollPane -->
+                  <ScrollPane fx:id="statisticsPane" fitToHeight="true" fitToWidth="true" visible="false" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                     <content>
+                        <VBox spacing="20.0" styleClass="statistics-content">
+                            <padding>
+                               <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+                            <children>
+                        <!-- Header Section -->
+                        <HBox alignment="CENTER_LEFT" spacing="20.0">
+                           <children>
+                              <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label styleClass="page-title" text="Báo Cáo Thống Kê" />
+                                    <Label styleClass="page-subtitle" text="Phân tích chi tiêu và thu nhập của bạn" />
+                                 </children>
+                              </VBox>
+                              <HBox spacing="10.0">
+                                 <children>
+                                    <ComboBox fx:id="timePeriodCombo" promptText="Thời gian" styleClass="modern-combobox" />
+                                    <Button fx:id="refreshStatsBtn" styleClass="primary-btn" text="LÀM MỚI">
+                                       <graphic>
+                                          <FontAwesomeIcon glyphName="REFRESH" size="1.2em" />
+                                       </graphic>
+                                    </Button>
+                                    <Button fx:id="exportReportBtn" styleClass="success-btn" text="XUẤT BÁO CÁO">
+                                       <graphic>
+                                          <FontAwesomeIcon glyphName="DOWNLOAD" size="1.2em" />
+                                       </graphic>
+                                    </Button>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </HBox>
+                        
+                        <!-- Key Metrics Cards -->
+                        <HBox spacing="20.0" VBox.vgrow="NEVER">
+                           <children>
+                              <VBox alignment="CENTER" spacing="10.0" styleClass="metric-card, metric-primary" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <FontAwesomeIcon glyphName="WALLET" size="2.5em" styleClass="metric-icon" />
+                                    <Label fx:id="totalIncomeValue" styleClass="metric-value" text="0 VNĐ" />
+                                    <Label styleClass="metric-label" text="Tổng Thu Nhập" />
+                                    <Label fx:id="incomeChangeLabel" styleClass="metric-change positive" text="+0%" visible="false" />
+                                 </children>
+                              </VBox>
+                              
+                              <VBox alignment="CENTER" spacing="10.0" styleClass="metric-card, metric-danger" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <FontAwesomeIcon glyphName="CREDIT_CARD" size="2.5em" styleClass="metric-icon" />
+                                    <Label fx:id="totalExpenseValue" styleClass="metric-value" text="0 VNĐ" />
+                                    <Label styleClass="metric-label" text="Tổng Chi Tiêu" />
+                                    <Label fx:id="expenseChangeLabel" styleClass="metric-change negative" text="+0%" visible="false" />
+                                 </children>
+                              </VBox>
+                              
+                              <VBox alignment="CENTER" spacing="10.0" styleClass="metric-card, metric-success" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <FontAwesomeIcon glyphName="PIGGY_BANK" size="2.5em" styleClass="metric-icon" />
+                                    <Label fx:id="totalSavingValue" styleClass="metric-value" text="0 VNĐ" />
+                                    <Label styleClass="metric-label" text="Tiết Kiệm" />
+                                    <Label fx:id="savingChangeLabel" styleClass="metric-change positive" text="+0%" visible="false" />
+                                 </children>
+                              </VBox>
+                              
+                              <VBox alignment="CENTER" spacing="10.0" styleClass="metric-card, metric-warning" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <FontAwesomeIcon glyphName="PERCENT" size="2.5em" styleClass="metric-icon" />
+                                    <Label fx:id="savingRateValue" styleClass="metric-value" text="0%" />
+                                    <Label styleClass="metric-label" text="Tỷ Lệ Tiết Kiệm" />
+                                    <Label fx:id="rateChangeLabel" styleClass="metric-change neutral" text="0%" visible="false" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+                        
+                        <!-- Charts Section -->
+                        <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+                           <!-- Expense Breakdown Chart -->
+                           <VBox spacing="15.0" styleClass="chart-container" HBox.hgrow="ALWAYS">
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <FontAwesomeIcon glyphName="PIE_CHART" size="1.5em" styleClass="chart-icon" />
+                <Label styleClass="chart-title" text="Phân Tích Chi Tiêu" />
+            </children>
+        </HBox>
+        
+        <VBox fx:id="expenseBreakdownContainer" spacing="10.0" VBox.vgrow="ALWAYS">
+            </VBox>
+    </children>
+</VBox>
+                           
+                           <!-- Monthly Trend Chart -->
+                           <VBox spacing="15.0" styleClass="chart-container" HBox.hgrow="ALWAYS">
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <children>
+                                       <FontAwesomeIcon glyphName="LINE_CHART" size="1.5em" styleClass="chart-icon" />
+                                       <Label styleClass="chart-title" text="Xu Hướng Theo Tháng" />
+                                    </children>
+            </HBox>
+        <VBox spacing="15.0" VBox.vgrow="ALWAYS">
+            <children>
+                <HBox spacing="20.0">
+                    </HBox>
+                
+                <VBox fx:id="monthlyTrendContainer" spacing="8.0" VBox.vgrow="ALWAYS">
+                    </VBox>
+            </children>
+        </VBox>
+    </children>
+</VBox>
+                        </HBox>
+                        
+                        <!-- Goals and Insights Section -->
+                        <HBox spacing="20.0" VBox.vgrow="NEVER">
+                           <!-- Financial Goals -->
+                           <VBox spacing="15.0" styleClass="chart-container">
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <FontAwesomeIcon glyphName="FLAG_CHECKERED" size="1.5em" styleClass="chart-icon" />
+                <Label styleClass="chart-title" text="Mục Tiêu Tài Chính" />
+            </children>
+        </HBox>
+        
+        <VBox fx:id="financialGoalsContainer" spacing="12.0" VBox.vgrow="ALWAYS">
+            </VBox>
+    </children>
+</VBox>
+                           
+                           <!-- AI Insights -->
+                           <VBox spacing="15.0" styleClass="insight-container" HBox.hgrow="ALWAYS">
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <FontAwesomeIcon glyphName="LIGHTBULB_ALT" size="1.5em" styleClass="insight-icon" />
+                <Label styleClass="insight-title" text="Nhận Xét &amp; Gợi Ý" />
+            </children>
+        </HBox>
+        
+        <VBox fx:id="insightsContainer" spacing="10.0">
+            </VBox>
+    </children>
+</VBox>
+                        </HBox>
+                            </children>
+                         </VBox>
+                      </content>
+                   </ScrollPane>
+               </children>
+            </AnchorPane>
+         </center>
+      </BorderPane>
+      
+      <!-- Floating Chatbot Button -->
+      <Button fx:id="chatbotBtn" styleClass="floating-chatbot-btn" AnchorPane.bottomAnchor="30.0" AnchorPane.rightAnchor="30.0">
+         <graphic>
+            <FontAwesomeIcon glyphName="COMMENTS" size="1.8em" styleClass="chatbot-icon" />
+         </graphic>
+      </Button>
+   </children>
+</AnchorPane>
